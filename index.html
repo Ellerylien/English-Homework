@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>國中英語文法通 3 - Unit 8 互動教學 (完整版)</title>
+    <title>國中英語文法通 3 - Unit 9 重點複習與課後作業)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Unit 8 Theme: Morandi Dusty Blue / Sand */
-            --primary-color: #6a8296; /* Morandi Dusty Blue */
-            --primary-light: #cdd6de;
-            --primary-dark: #465663;
-            --secondary-color: #f0f4f7;
+            /* Unit 9 Theme: Morandi Sage Green / Sand */
+            --primary-color: #728c7c; /* Morandi Sage Green */
+            --primary-light: #d1dacd;
+            --primary-dark: #4a5c50;
+            --secondary-color: #f2f5f1;
             --text-color: #4a4a4a;
-            --accent-color: #c9a68a; /* Morandi Sand/Camel for accent */
-            --success-color: #799a82;
+            --accent-color: #c49a76; /* Morandi Sand/Camel for accent */
+            --success-color: #6a8296; /* Morandi Blue for success */
             --error-color: #c27a74;
             --border-radius: 12px;
-            --shadow-tint: rgba(106, 130, 150, 0.16);
+            --shadow-tint: rgba(114, 140, 124, 0.16);
             --font-zh: "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
             --font-en: "Inter", "Noto Sans TC", sans-serif;
         }
@@ -204,7 +204,6 @@
             font-size: 1.8rem;
         }
 
-        /* 綜合測驗標題自帶 📝，取消繼承的 📘 */
         #exam h1::before { content: none; margin-right: 0; }
 
         h3 {
@@ -227,7 +226,6 @@
             margin-bottom: 10px;
         }
 
-        /* English content uses Inter for crisper look */
         .practice-question, .quiz-question, .quiz-option, .cloze-article {
             font-family: var(--font-en);
         }
@@ -348,7 +346,7 @@
         .answer-text {
             display: none;
             margin-top: 15px;
-            color: #925c56; /* Morandi Dark Red for emphasis */
+            color: #8b5b56;
             font-weight: bold;
             padding: 15px;
             background: #fdf6f5;
@@ -360,11 +358,8 @@
         }
 
         /* Quiz Styles */
-        .quiz-container {
-            margin-top: 20px;
-        }
+        .quiz-container { margin-top: 20px; }
 
-        /* Score bar */
         .score-panel {
             position: sticky;
             top: 12px;
@@ -419,7 +414,6 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.02);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-
         .quiz-item:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 26px var(--shadow-tint);
@@ -521,227 +515,160 @@
             h1 { font-size: 1.6rem; }
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pop {
-            0% { transform: scale(1); }
-            45% { transform: scale(1.045); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
-        }
-
-        .source-note {
-            font-size: 0.9rem;
-            color: #888;
-            margin-top: 60px;
-            text-align: center;
-            border-top: 1px solid #ddd;
-            padding-top: 20px;
-        }
-    
-
         /* =================== 綜合測驗（40題）scoped styles =================== */
+        #exam{scroll-behavior:smooth;}
+        .progress-bar{
+            position:sticky;top:0;z-index:100;
+            background:rgba(250,250,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+            padding:14px 20px;margin:0 -20px 28px;border-bottom:1px solid #e6ebee;
+        }
+        #exam .progress-head{display:flex;justify-content:space-between;align-items:baseline;max-width:840px;margin:0 auto 8px;font-weight:700;color:var(--primary-dark);}
+        #exam .progress-head .count{font-family:var(--font-en);}
+        #exam .progress-head .count b{font-size:1.2rem;}
+        #exam .progress-track{max-width:840px;margin:0 auto;height:9px;background:#e3e9ed;border-radius:999px;overflow:hidden;}
+        #exam .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent-color),var(--primary-color));transition:width .45s cubic-bezier(.4,0,.2,1);}
 
-:root{
-    --primary-color:#6a8296;
-    --primary-light:#cdd6de;
-    --primary-dark:#465663;
-    --secondary-color:#f0f4f7;
-    --text-color:#4a4a4a;
-    --accent-color:#c9a68a;
-    --success-color:#799a82;
-    --error-color:#c27a74;
-    --border-radius:12px;
-    --shadow-tint:rgba(106,130,150,0.16);
-    --font-zh:"Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
-    --font-en:"Inter","Noto Sans TC",sans-serif;
-}
-#exam *{box-sizing:border-box;}
-#exam{font-family:var(--font-zh);margin:0;padding:0;background:#fafafa;color:var(--text-color);line-height:1.6;}
-@media (prefers-reduced-motion:reduce){
-    #exam *{animation-duration:.001s!important;transition-duration:.001s!important;}
-    #exam{scroll-behavior:auto!important;}
-}
-#exam{scroll-behavior:smooth;}
+        .part-head{
+            margin:42px 0 22px;
+            padding:18px 22px;
+            background:linear-gradient(90deg,var(--secondary-color),transparent);
+            border-left:6px solid var(--accent-color);
+            border-radius:8px;
+        }
+        #exam .part-head h2{margin:0;font-size:1.35rem;color:var(--primary-dark);}
+        #exam .part-head .meta{font-size:.9rem;color:#7a8a93;margin-top:4px;font-family:var(--font-en);}
 
-#exam /* Header */
-.page-head{
-    background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary-color) 100%);
-    color:#fff;padding:48px 24px 40px;text-align:center;
-    box-shadow:0 4px 18px rgba(0,0,0,.12);
-}
-#exam .page-head .eyebrow{font-family:var(--font-en);letter-spacing:3px;font-size:.85rem;opacity:.85;text-transform:uppercase;}
-#exam .page-head h1{font-size:2rem;margin:10px 0 6px;text-shadow:1px 1px 2px rgba(0,0,0,.15);}
-#exam .page-head p{margin:8px auto 0;max-width:600px;color:#e8f0ef;font-size:1rem;}
+        .q-card{
+            background:#fff;border:1px solid #e6e6e6;border-radius:var(--border-radius);
+            padding:26px 28px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.02);
+            transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;scroll-margin-top:90px;
+        }
+        #exam .q-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px var(--shadow-tint);}
+        #exam .q-card.answered{border-color:var(--primary-light);}
+        #exam .q-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+        #exam .q-num{background:var(--primary-color);color:#fff;width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:700;font-size:.95rem;}
+        #exam .q-points{font-size:.78rem;color:var(--accent-color);font-weight:700;font-family:var(--font-en);margin-left:auto;}
+        #exam .q-text{font-family:var(--font-en);font-size:1.12rem;line-height:1.85;color:#2c3e50;font-weight:600;margin-bottom:18px;}
+        
+        #exam .zh-toggle{
+            display:inline-block;margin-top:8px;
+            font-family:var(--font-zh);font-size:.85rem;font-weight:600;
+            color:var(--primary-color);
+            background:none;border:none;padding:0;cursor:pointer;
+            border-bottom:1px dashed var(--primary-light);
+            transition:color .2s;
+        }
+        #exam .zh-toggle:hover{color:var(--primary-dark);}
+        #exam .zh-hint{
+            display:none;font-family:var(--font-zh);font-weight:500;
+            color:#7a8a93;font-size:.95rem;margin-top:8px;
+            padding:8px 12px;background:var(--secondary-color);
+            border-radius:8px;border-left:3px solid var(--primary-light);
+            animation:ex-slideDown .25s ease-out;
+        }
+        #exam .zh-hint.show{display:block;}
+        #exam .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        @media(max-width:560px){#exam .options{grid-template-columns:1fr;}}
+        #exam .option{font-family:var(--font-en);background:#fafafa;border:2px solid #ececec;padding:13px 16px;border-radius:10px;cursor:pointer;font-size:1.02rem;transition:background .18s,border-color .18s,transform .12s;user-select:none;}
+        #exam .option:hover{background:var(--secondary-color);border-color:var(--primary-light);transform:translateY(-2px);}
+        #exam .option.selected{background:#e8eef2;border-color:var(--primary-color);color:var(--primary-dark);font-weight:600;}
+        #exam .graded .option{cursor:default;pointer-events:none;}
+        #exam .graded .option.correct{background:#eff5f1;border-color:var(--success-color);color:#3b5341;font-weight:600;animation:ex-pop .32s ease;}
+        #exam .graded .option.wrong{background:#fdf6f5;border-color:var(--error-color);color:#8c423b;animation:ex-shake .4s ease;}
+        #exam .option .mark{float:right;font-weight:700;}
 
-#exam .wrap{max-width:840px;margin:0 auto;padding:32px 20px 80px;}
+        /* Fill-in */
+        .fill-line{font-family:var(--font-en);font-size:1.1rem;line-height:2.2;color:#2c3e50;font-weight:600;}
+        #exam .fill-input{
+            font-family:var(--font-en);font-size:1.02rem;
+            border:none;border-bottom:2px solid var(--primary-light);
+            background:#f7fafb;border-radius:6px 6px 0 0;
+            padding:6px 12px;margin:0 4px;width:150px;
+            color:var(--primary-dark);font-weight:600;
+            transition:border-color .2s,background .2s;
+        }
+        #exam .fill-input:focus{outline:none;border-bottom-color:var(--primary-color);background:#eef3f5;}
+        #exam .fill-input.filled{border-bottom-color:var(--primary-color);}
+        #exam .hint-chip{
+            display:inline-block;font-family:var(--font-zh);font-size:.82rem;font-weight:600;
+            background:var(--secondary-color);color:var(--primary-dark);
+            border:1px solid var(--primary-light);border-radius:6px;padding:1px 8px;margin-left:2px;
+        }
+        #exam .graded .fill-input{pointer-events:none;}
+        #exam .graded .fill-input.ok{border-bottom-color:var(--success-color);background:#eff5f1;color:#3b5341;}
+        #exam .graded .fill-input.bad{border-bottom-color:var(--error-color);background:#fdf6f5;color:#8c423b;}
 
-#exam /* Sticky progress */
-.progress-bar{
-    position:sticky;top:0;z-index:100;
-    background:rgba(250,250,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    padding:14px 20px;margin:0 -20px 28px;border-bottom:1px solid #e6ebee;
-}
-#exam .progress-head{display:flex;justify-content:space-between;align-items:baseline;max-width:840px;margin:0 auto 8px;font-weight:700;color:var(--primary-dark);}
-#exam .progress-head .count{font-family:var(--font-en);}
-#exam .progress-head .count b{font-size:1.2rem;}
-#exam .progress-track{max-width:840px;margin:0 auto;height:9px;background:#e3e9ed;border-radius:999px;overflow:hidden;}
-#exam .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent-color),var(--primary-color));transition:width .45s cubic-bezier(.4,0,.2,1);}
+        /* Cloze passage */
+        .cloze-passage{
+            font-family:var(--font-en);background:#fff;border-left:5px solid var(--accent-color);
+            border-radius:8px;padding:24px 26px;line-height:2.4;font-size:1.06rem;
+            color:#34444d;box-shadow:0 2px 12px var(--shadow-tint);margin-bottom:24px;
+        }
+        #exam .cloze-select{
+            font-family:var(--font-en);font-size:.98rem;font-weight:600;
+            color:var(--primary-dark);
+            background:#f3f7f9;
+            border:none;border-bottom:2px solid var(--primary-color);
+            border-radius:6px 6px 0 0;
+            padding:5px 8px;margin:0 3px;
+            cursor:pointer;
+            transition:background .2s,border-color .2s;
+            max-width:190px;
+        }
+        #exam .cloze-select:focus{outline:none;background:#e8eef2;}
+        #exam .cloze-select.filled{background:#e8eef2;}
+        #exam .cloze-select:disabled{opacity:1;cursor:default;}
+        #exam .cloze-select.ok{border-bottom-color:var(--success-color);background:#eff5f1;color:#3b5341;}
+        #exam .cloze-select.bad{border-bottom-color:var(--error-color);background:#fdf6f5;color:#8c423b;}
+        #exam .cloze-result{padding:20px 24px;}
 
-#exam /* Section divider */
-.part-head{
-    margin:42px 0 22px;
-    padding:18px 22px;
-    background:linear-gradient(90deg,var(--secondary-color),transparent);
-    border-left:6px solid var(--accent-color);
-    border-radius:8px;
-}
-#exam .part-head h2{margin:0;font-size:1.35rem;color:var(--primary-dark);}
-#exam .part-head .meta{font-size:.9rem;color:#7a8a93;margin-top:4px;font-family:var(--font-en);}
-#exam .part-head:first-of-type{margin-top:8px;}
+        /* Explanation */
+        .explain{display:none;margin-top:16px;padding:15px 18px;border-radius:10px;background:var(--secondary-color);border-left:5px solid var(--accent-color);font-size:1rem;line-height:1.8;animation:ex-slideDown .3s ease-out;}
+        #exam .graded .explain{display:block;}
+        #exam .explain .verdict{font-weight:700;margin-bottom:6px;font-family:var(--font-en);}
+        #exam .explain .verdict.ok{color:var(--success-color);}
+        #exam .explain .verdict.no{color:var(--error-color);}
+        #exam .explain .ans-line{margin-bottom:6px;}
+        #exam .explain .ans-line b{color:var(--primary-dark);font-family:var(--font-en);}
+        #exam .explain code{font-family:var(--font-en);background:#fff;border:1px solid var(--primary-light);padding:1px 6px;border-radius:5px;color:var(--primary-dark);}
 
-#exam /* Question card */
-.q-card{
-    background:#fff;border:1px solid #e6e6e6;border-radius:var(--border-radius);
-    padding:26px 28px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.02);
-    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;scroll-margin-top:90px;
-}
-#exam .q-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px var(--shadow-tint);}
-#exam .q-card.answered{border-color:var(--primary-light);}
-#exam .q-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
-#exam .q-num{background:var(--primary-color);color:#fff;width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:700;font-size:.95rem;}
-#exam .q-points{font-size:.78rem;color:var(--accent-color);font-weight:700;font-family:var(--font-en);margin-left:auto;}
-#exam .q-text{font-family:var(--font-en);font-size:1.12rem;line-height:1.85;color:#2c3e50;font-weight:600;margin-bottom:18px;}
-#exam .q-text .zh{display:block;font-family:var(--font-zh);font-weight:500;color:#7a8a93;font-size:.95rem;margin-top:4px;}
-#exam .zh-toggle{
-    display:inline-block;margin-top:8px;
-    font-family:var(--font-zh);font-size:.85rem;font-weight:600;
-    color:var(--primary-color);
-    background:none;border:none;padding:0;cursor:pointer;
-    border-bottom:1px dashed var(--primary-light);
-    transition:color .2s;
-}
-#exam .zh-toggle:hover{color:var(--primary-dark);}
-#exam .zh-hint{
-    display:none;font-family:var(--font-zh);font-weight:500;
-    color:#7a8a93;font-size:.95rem;margin-top:8px;
-    padding:8px 12px;background:var(--secondary-color);
-    border-radius:8px;border-left:3px solid var(--primary-light);
-    animation:ex-slideDown .25s ease-out;
-}
-#exam .zh-hint.show{display:block;}
-#exam .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media(max-width:560px){#exam .options{grid-template-columns:1fr;}}
-#exam .option{font-family:var(--font-en);background:#fafafa;border:2px solid #ececec;padding:13px 16px;border-radius:10px;cursor:pointer;font-size:1.02rem;transition:background .18s,border-color .18s,transform .12s;user-select:none;}
-#exam .option:hover{background:var(--secondary-color);border-color:var(--primary-light);transform:translateY(-2px);}
-#exam .option.selected{background:#e8eef2;border-color:var(--primary-color);color:var(--primary-dark);font-weight:600;}
-#exam .graded .option{cursor:default;pointer-events:none;}
-#exam .graded .option.correct{background:#eff5f1;border-color:var(--success-color);color:#3b5341;font-weight:600;animation:ex-pop .32s ease;}
-#exam .graded .option.wrong{background:#fdf6f5;border-color:var(--error-color);color:#8c423b;animation:ex-shake .4s ease;}
-#exam .option .mark{float:right;font-weight:700;}
+        /* Submit / result */
+        .action-zone{text-align:center;margin:36px 0 10px;}
+        #exam .submit-btn{font-family:var(--font-zh);background:var(--primary-color);color:#fff;border:none;padding:15px 48px;border-radius:30px;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px var(--shadow-tint);transition:transform .12s,box-shadow .2s,background .2s,opacity .2s;letter-spacing:1px;}
+        #exam .submit-btn:hover:not(:disabled){background:var(--primary-dark);box-shadow:0 10px 26px var(--shadow-tint);}
+        #exam .submit-btn:active:not(:disabled){transform:scale(.96);}
+        #exam .submit-btn:disabled{background:#c3ccd2;cursor:not-allowed;box-shadow:none;}
+        #exam .submit-hint{margin-top:12px;font-size:.92rem;color:#8a979e;min-height:20px;}
 
-#exam /* Fill-in (依提示作答) */
-.fill-line{font-family:var(--font-en);font-size:1.1rem;line-height:2.2;color:#2c3e50;font-weight:600;}
-#exam .fill-input{
-    font-family:var(--font-en);font-size:1.02rem;
-    border:none;border-bottom:2px solid var(--primary-light);
-    background:#f7fafb;border-radius:6px 6px 0 0;
-    padding:6px 12px;margin:0 4px;width:150px;
-    color:var(--primary-dark);font-weight:600;
-    transition:border-color .2s,background .2s;
-}
-#exam .fill-input:focus{outline:none;border-bottom-color:var(--primary-color);background:#eef3f5;}
-#exam .fill-input.filled{border-bottom-color:var(--primary-color);}
-#exam .hint-chip{
-    display:inline-block;font-family:var(--font-zh);font-size:.82rem;font-weight:600;
-    background:var(--secondary-color);color:var(--primary-dark);
-    border:1px solid var(--primary-light);border-radius:6px;padding:1px 8px;margin-left:2px;
-}
-#exam .graded .fill-input{pointer-events:none;}
-#exam .graded .fill-input.ok{border-bottom-color:var(--success-color);background:#eff5f1;color:#3b5341;}
-#exam .graded .fill-input.bad{border-bottom-color:var(--error-color);background:#fdf6f5;color:#8c423b;}
+        .result{display:none;background:#fff;border:1px solid var(--primary-light);border-radius:var(--border-radius);padding:34px 30px;margin-bottom:30px;text-align:center;box-shadow:0 10px 30px var(--shadow-tint);animation:ex-slideDown .4s ease-out;}
+        #exam .result.show{display:block;}
+        #exam .result-ring{width:130px;height:130px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--success-color) var(--pct,0%),#e7edf0 0);transition:background 1s ease;}
+        #exam .result-ring .inner{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+        #exam .score-big{font-family:var(--font-en);font-size:2.6rem;font-weight:700;color:var(--primary-dark);line-height:1;}
+        #exam .score-big span{font-size:1rem;color:#9aa7ae;}
+        #exam .result .grade-msg{font-size:1.2rem;font-weight:700;margin:14px 0 4px;color:var(--primary-color);}
+        #exam .result .sub-msg{color:#7a8a93;font-size:.98rem;}
+        #exam .breakdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px;font-family:var(--font-en);font-size:.85rem;}
+        #exam .breakdown .b-item{background:var(--secondary-color);border:1px solid var(--primary-light);border-radius:8px;padding:8px 14px;color:var(--primary-dark);}
+        #exam .breakdown .b-item b{display:block;font-size:1.05rem;}
+        #exam .breakdown .b-item .bl{font-family:var(--font-zh);font-size:.74rem;color:#7a8a93;}
+        #exam .retry-btn{margin-top:20px;background:transparent;border:2px solid var(--primary-color);color:var(--primary-color);padding:10px 30px;border-radius:25px;font-family:var(--font-zh);font-weight:600;font-size:.98rem;cursor:pointer;transition:all .2s;}
+        #exam .retry-btn:hover{background:var(--primary-color);color:#fff;}
 
-#exam /* Cloze passage */
-.cloze-passage{
-    font-family:var(--font-en);background:#fff;border-left:5px solid var(--accent-color);
-    border-radius:8px;padding:24px 26px;line-height:2.4;font-size:1.06rem;
-    color:#34444d;box-shadow:0 2px 12px var(--shadow-tint);margin-bottom:24px;
-}
-#exam .cloze-select{
-    font-family:var(--font-en);font-size:.98rem;font-weight:600;
-    color:var(--primary-dark);
-    background:#f3f7f9;
-    border:none;border-bottom:2px solid var(--primary-color);
-    border-radius:6px 6px 0 0;
-    padding:5px 8px;margin:0 3px;
-    cursor:pointer;
-    transition:background .2s,border-color .2s;
-    max-width:190px;
-}
-#exam .cloze-select:focus{outline:none;background:#e8eef2;}
-#exam .cloze-select.filled{background:#e8eef2;}
-#exam .cloze-select:disabled{opacity:1;cursor:default;}
-#exam .cloze-select.ok{border-bottom-color:var(--success-color);background:#eff5f1;color:#3b5341;}
-#exam .cloze-select.bad{border-bottom-color:var(--error-color);background:#fdf6f5;color:#8c423b;}
-#exam .cloze-result{padding:20px 24px;}
+        #exam .foot{text-align:center;color:#9aa7ae;font-size:.88rem;margin-top:40px;}
 
-#exam /* Explanation */
-.explain{display:none;margin-top:16px;padding:15px 18px;border-radius:10px;background:var(--secondary-color);border-left:5px solid var(--accent-color);font-size:1rem;line-height:1.8;animation:ex-slideDown .3s ease-out;}
-#exam .graded .explain{display:block;}
-#exam .explain .verdict{font-weight:700;margin-bottom:6px;font-family:var(--font-en);}
-#exam .explain .verdict.ok{color:var(--success-color);}
-#exam .explain .verdict.no{color:var(--error-color);}
-#exam .explain .ans-line{margin-bottom:6px;}
-#exam .explain .ans-line b{color:var(--primary-dark);font-family:var(--font-en);}
-#exam .explain code{font-family:var(--font-en);background:#fff;border:1px solid var(--primary-light);padding:1px 6px;border-radius:5px;color:var(--primary-dark);}
+        @keyframes ex-slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+        @keyframes ex-pop{0%{transform:scale(1);}45%{transform:scale(1.04);}100%{transform:scale(1);}}
+        @keyframes ex-shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
 
-#exam /* Submit / result */
-.action-zone{text-align:center;margin:36px 0 10px;}
-#exam .submit-btn{font-family:var(--font-zh);background:var(--primary-color);color:#fff;border:none;padding:15px 48px;border-radius:30px;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px var(--shadow-tint);transition:transform .12s,box-shadow .2s,background .2s,opacity .2s;letter-spacing:1px;}
-#exam .submit-btn:hover:not(:disabled){background:var(--primary-dark);box-shadow:0 10px 26px var(--shadow-tint);}
-#exam .submit-btn:active:not(:disabled){transform:scale(.96);}
-#exam .submit-btn:disabled{background:#c3ccd2;cursor:not-allowed;box-shadow:none;}
-#exam .submit-hint{margin-top:12px;font-size:.92rem;color:#8a979e;min-height:20px;}
-
-#exam /* Result */
-.result{display:none;background:#fff;border:1px solid var(--primary-light);border-radius:var(--border-radius);padding:34px 30px;margin-bottom:30px;text-align:center;box-shadow:0 10px 30px var(--shadow-tint);animation:ex-slideDown .4s ease-out;}
-#exam .result.show{display:block;}
-#exam .result-ring{width:130px;height:130px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--success-color) var(--pct,0%),#e7edf0 0);transition:background 1s ease;}
-#exam .result-ring .inner{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;}
-#exam .score-big{font-family:var(--font-en);font-size:2.6rem;font-weight:700;color:var(--primary-dark);line-height:1;}
-#exam .score-big span{font-size:1rem;color:#9aa7ae;}
-#exam .result .grade-msg{font-size:1.2rem;font-weight:700;margin:14px 0 4px;color:var(--primary-color);}
-#exam .result .sub-msg{color:#7a8a93;font-size:.98rem;}
-#exam .breakdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px;font-family:var(--font-en);font-size:.85rem;}
-#exam .breakdown .b-item{background:var(--secondary-color);border:1px solid var(--primary-light);border-radius:8px;padding:8px 14px;color:var(--primary-dark);}
-#exam .breakdown .b-item b{display:block;font-size:1.05rem;}
-#exam .breakdown .b-item .bl{font-family:var(--font-zh);font-size:.74rem;color:#7a8a93;}
-#exam .retry-btn{margin-top:20px;background:transparent;border:2px solid var(--primary-color);color:var(--primary-color);padding:10px 30px;border-radius:25px;font-family:var(--font-zh);font-weight:600;font-size:.98rem;cursor:pointer;transition:all .2s;}
-#exam .retry-btn:hover{background:var(--primary-color);color:#fff;}
-
-#exam .foot{text-align:center;color:#9aa7ae;font-size:.88rem;margin-top:40px;}
-
-@keyframes ex-slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
-@keyframes ex-pop{0%{transform:scale(1);}45%{transform:scale(1.04);}100%{transform:scale(1);}}
-@keyframes ex-shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
-
+        .source-note { font-size: 0.9rem; color: #888; margin-top: 60px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px; }
     </style>
 </head>
 <body>
 
 <div class="topbar">
     <button class="hamburger" id="menuToggle" aria-label="開啟選單">☰</button>
-    <span class="title">Unit 8</span>
+    <span class="title">Unit 9</span>
     <span style="width:42px"></span>
 </div>
 
@@ -749,15 +676,14 @@
 
 <div class="container">
     <nav class="sidebar" id="sidebar">
-        <h2>Unit 8</h2>
+        <h2>Unit 9</h2>
         <ul class="nav-links">
-            <li><a onclick="showSection('8-1')" class="active">8-1 存在句型的未來式</a></li>
-            <li><a onclick="showSection('8-2')">8-2 「來去動詞」的用法</a></li>
-            <li><a onclick="showSection('8-3')">8-3 動名詞當介系詞受詞</a></li>
-            <li><a onclick="showSection('8-4')">8-4 would like 的用法</a></li>
-            <li><a onclick="showSection('8-5')">8-5 would 與代名詞縮寫</a></li>
-            <li><a onclick="showSection('8-6')">8-6 different kinds of...</a></li>
-            <li><a onclick="showSection('8-7')">8-7 be good / bad at</a></li>
+            <li><a onclick="showSection('9-1')" class="active">9-1 「月份」的用法</a></li>
+            <li><a onclick="showSection('9-2')">9-2 「go + V-ing」的用法</a></li>
+            <li><a onclick="showSection('9-3')">9-3 「所有代名詞」的用法</a></li>
+            <li><a onclick="showSection('9-4')">9-4 動詞 borrow 和 lend</a></li>
+            <li><a onclick="showSection('9-5')">9-5 such a / an...</a></li>
+            <li><a onclick="showSection('9-6')">9-6 動詞 forget</a></li>
             <li><a onclick="showSection('review-basic')">總複習：基礎練習</a></li>
             <li><a onclick="showSection('review-adv')">總複習：進階練習</a></li>
             <li><a onclick="showSection('review-cloze')">總複習：克漏字選擇</a></li>
@@ -767,422 +693,337 @@
 
     <main class="main-content">
 
-        <div id="8-1" class="section active visible">
-            <h1>8-1 存在句型的未來式 (there will be / there is going to be + 名詞)</h1>
+        <div id="9-1" class="section active visible">
+            <h1>9-1 「月份」的用法</h1>
 
             <div class="grammar-box">
                 <span class="grammar-tag">文法說明</span>
-                <p>用於表達未來某一時間「將會有...；將要有...」的事實、活動或計畫。一律用「<strong>there will be / there is going to be + 名詞</strong>」表示。</p>
-
+                <p>1. 英文的月份名稱是專有名詞，所以字首均要大寫，前面介系詞用 <strong>in</strong>。</p>
                 <table class="grammar-table" style="text-align: center;">
                     <tr>
-                        <td rowspan="2" style="border-right: 1px solid #e0e0e0;">There +</td>
-                        <td style="border-bottom: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;">will</td>
-                        <td rowspan="2">be + 名詞....</td>
+                        <th>月份</th><th>縮寫</th><th>中文</th>
+                        <th>月份</th><th>縮寫</th><th>中文</th>
                     </tr>
-                    <tr>
-                        <td style="border-right: 1px solid #e0e0e0;">is going to</td>
-                    </tr>
+                    <tr><td>January</td><td>Jan.</td><td>一月</td><td>February</td><td>Feb.</td><td>二月</td></tr>
+                    <tr><td>March</td><td>Mar.</td><td>三月</td><td>April</td><td>Apr.</td><td>四月</td></tr>
+                    <tr><td>May</td><td>May</td><td>五月</td><td>June</td><td>June</td><td>六月</td></tr>
+                    <tr><td>July</td><td>Jul.</td><td>七月</td><td>August</td><td>Aug.</td><td>八月</td></tr>
+                    <tr><td>September</td><td>Sep.</td><td>九月</td><td>October</td><td>Oct.</td><td>十月</td></tr>
+                    <tr><td>November</td><td>Nov.</td><td>十一月</td><td>December</td><td>Dec.</td><td>十二月</td></tr>
                 </table>
-
                 <br>
+                <p>2. 若「月份 + 日期」，表示「在幾月幾日」時，前面介系詞用 <strong>on</strong>。</p>
                 <p><strong>例：</strong></p>
                 <ul>
-                    <li>(1) There <strong>will be</strong> a typhoon this Thursday.<br>
-                        = There <strong>is going to be</strong> a typhoon this Thursday. 這個星期四將有颱風來襲。</li>
-                    <li>(2) There <strong>will be</strong> a parent-child activity in the aquarium next Saturday morning.<br>
-                        = There <strong>is going to be</strong> a parent-child activity in the aquarium next Saturday morning.<br>
-                        下星期六早上水族館將有親子活動。</li>
+                    <li>(1) There are many typhoons in Taiwan <strong>in</strong> July, August, and September.<br>
+                        台灣在七月、八月和九月有許多颱風。</li>
+                    <li>(2) Peter and Sandy will get married <strong>on</strong> February 22, 2012.<br>
+                        彼得和珊蒂將在二〇一二年二月二十二日結婚。</li>
                 </ul>
             </div>
 
             <div class="practice-container">
-                <h4>Practice A: 請寫出適當字詞，每格不限填一字。</h4>
+                <h4>Practice A: 翻譯填充。</h4>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> We are very happy because there ______________ be a great concert in Taichung tonight.</div>
+                    <div class="practice-question"><span class="q-badge">1</span> 台中的大型音樂會將在二〇一〇年十二月二十四日舉行。<br>The big concert in Taichung will be ______________ ______________ 24, 2010.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">will</div>
+                    <div class="answer-text">on / December (或 Dec.)</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> We will have an exam next week. So, ______________ are not ______________ to ______________ any basketball games at school this week.</div>
+                    <div class="practice-question"><span class="q-badge">2</span> 我們下個學期的三月、五月和六月將有三個考試。<br>We will have three exams ______________ ______________, ______________, and ______________ next semester.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">there / going / be</div>
+                    <div class="answer-text">in / March / May / June</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> ______________ there be any tests tomorrow?</div>
+                    <div class="practice-question"><span class="q-badge">3</span> 那個重要會議是在八月三日。<br>That important meeting is ______________ ______________ 3.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Will</div>
+                    <div class="answer-text">on / August (或 Aug.)</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> ______________ there ______________ to ______________ a sale in the department store this month?</div>
+                    <div class="practice-question"><span class="q-badge">4</span> 我非常喜歡九月和十月。<br>I like ______________ and ______________ very much.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Is / going / be</div>
+                    <div class="answer-text">September / October</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> We should get up early tomorrow; there ______________ be an important baseball game on TV tomorrow morning.</div>
+                    <div class="practice-question"><span class="q-badge">5</span> 十一月將有一個重要的棒球比賽。<br>There ______________ ______________ to ______________ an important baseball game ______________ ______________.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">is going to</div>
+                    <div class="answer-text">is / going / be / in / November</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> My dad told me that if I spend too much money on shoes, there ______________ be ______________ pocket money for me next week.</div>
+                    <div class="practice-question"><span class="q-badge">6</span> 我爸爸告訴我，明年一月我們將要去旅行。<br>My dad told me that we ______________ take a trip ______________ ______________.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">will / no</div>
+                    <div class="answer-text">will / next / January</div>
                 </div>
             </div>
         </div>
 
-        <div id="8-2" class="section">
-            <h1>8-2 「來去動詞」的用法 (come, go, leave, start, begin, arrive...)</h1>
+        <div id="9-2" class="section">
+            <h1>9-2 「go + V-ing」的用法</h1>
 
             <div class="grammar-box">
                 <span class="grammar-tag">文法說明</span>
-                <p>來去動詞 (come, go, leave, start, begin, arrive...) 可以用「現在進行式」代替「未來式」。</p>
+                <p>「go + V-ing」表示「從事某種戶外活動」。</p>
+                <table class="grammar-table">
+                    <tr><td>go hiking 去健行</td><td>go boating 去划船</td></tr>
+                    <tr><td>go camping 去露營</td><td>go jogging 去慢跑</td></tr>
+                    <tr><td>go roller-skating 去溜冰</td><td>go rollerblading 去溜直排輪</td></tr>
+                    <tr><td>go shopping 去逛街</td><td>go fishing 去釣魚</td></tr>
+                    <tr><td>go dancing 去跳舞</td><td>go running 去跑步</td></tr>
+                    <tr><td>go hunting 去打獵</td><td>go swimming 去游泳</td></tr>
+                    <tr><td>go biking 去騎單車</td><td>go picnicking 去野餐</td></tr>
+                </table>
                 <br>
                 <p><strong>例：</strong></p>
                 <ul>
-                    <li>(1) Bob <strong>is coming</strong> back to Taiwan next Monday.<br>
-                        = Bob <strong>will come</strong> back to Taiwan next Monday. 鮑伯下週一將回來台灣。</li>
-                    <li>(2) When <strong>are</strong> you <strong>leaving</strong> Tokyo?<br>
-                        = When <strong>will</strong> you <strong>leave</strong> Tokyo? 你何時要離開東京？</li>
+                    <li>(1) Ivy likes to <strong>go running</strong> every Sunday morning. 艾薇喜歡在星期天的早上去跑步。</li>
+                    <li>(2) Let's <strong>go biking</strong> around the lake! 我們一起騎單車繞湖一周吧！</li>
                 </ul>
             </div>
 
             <div class="practice-container">
-                <h4>Practice B: 請寫出正確答案，每格不限填一字。</h4>
+                <h4>Practice B: 翻譯填充。</h4>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> Her uncle will arrive in Taitung the day after tomorrow.<br>
-                        = Her uncle ______________ in Taitung the day after tomorrow.</div>
+                    <div class="practice-question"><span class="q-badge">1</span> 今天傍晚阿珠和我去逛街。<br>A-chu and I ______________ ______________ this evening.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">is arriving</div>
+                    <div class="answer-text">went / shopping</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> My father is coming back home next month.<br>
-                        = My father ______________ back home next month.</div>
+                    <div class="practice-question"><span class="q-badge">2</span> 李家全家上星期六去陽明山健行。<br>The Lee family ______________ ______________ on Yangmingshan last Saturday.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">will come</div>
+                    <div class="answer-text">went / hiking</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> Where are you going tomorrow night?<br>
-                        = Where ______________ you ______________ tomorrow night?</div>
+                    <div class="practice-question"><span class="q-badge">3</span> 你曾經在湖邊露營過嗎？<br>Did you ever ______________ ______________ near the ______________ ?</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">will / go</div>
+                    <div class="answer-text">go / camping / lake</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> Will you come to my place tomorrow?<br>
-                        = ______________ you ______________ to my place tomorrow?</div>
+                    <div class="practice-question"><span class="q-badge">4</span> 你和瑪麗多久去跳一次舞？<br>How ______________ do you ______________ ______________ with Mary?</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Are / coming</div>
+                    <div class="answer-text">often / go / dancing</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> The train is leaving in twenty minutes.<br>
-                        = The train ______________ in twenty minutes.</div>
+                    <div class="practice-question"><span class="q-badge">5</span> 他寒假時想要到日本去溜冰。<br>He wants to ______________ ______________ in Japan during winter vacation.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">will leave</div>
+                    <div class="answer-text">go / roller-skating</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> Is Robert starting to learn French this year?<br>
-                        = ______________ Robert ______________ to learn French this year?</div>
+                    <div class="practice-question"><span class="q-badge">6</span> 我小的時候，父親常帶我去海邊釣魚。<br>______________ I was young, my father often took me to go ______________ at the beach.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Will / start</div>
+                    <div class="answer-text">When / fishing</div>
                 </div>
             </div>
         </div>
 
-        <div id="8-3" class="section">
-            <h1>8-3 動名詞 (V-ing) 當作介系詞的受詞</h1>
+        <div id="9-3" class="section">
+            <h1>9-3 「所有代名詞」的用法</h1>
 
             <div class="grammar-box">
                 <span class="grammar-tag">文法說明</span>
-                <p>動名詞 (V-ing) 也可以當作介系詞的受詞。</p>
-                <br>
-                <p><strong>例：</strong></p>
-                <ul>
-                    <li>(1) David is not very good <u>at</u> <strong>dancing</strong> or <strong>singing</strong>. 大衛不擅長跳舞和唱歌。</li>
-                    <li>(2) My classmates are talking <u>about</u> <strong>taking photos</strong>. 我的同學們正在討論照相的事。</li>
-                </ul>
-            </div>
-
-            <div class="practice-container">
-                <h4>Practice C: 請依提示填入適當答案。</h4>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> Joanna is very good at ______________ (make) hamburgers.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">making</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> Is he afraid of ______________ (talk) to foreigners?</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">talking</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> I am tired of ______________ (do) the same thing every day.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">doing</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> When did you begin to be afraid of ______________ (stay) home by yourself?</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">staying</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> Gloria enjoys ______________ (take) care of stray dogs and cats.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">taking</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> Teenagers should think about ______________ (learn) a second foreign language well.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">learning</div>
-                </div>
-            </div>
-        </div>
-
-        <div id="8-4" class="section">
-            <h1>8-4 would like 的用法</h1>
-
-            <div class="grammar-box">
-                <span class="grammar-tag">文法說明</span>
-                <p><strong>would like</strong> 意思為「想要」，語意和 want 差不多，但是 would like 是比較有禮貌的說法，無論人稱為何，would like 不做任何改變。</p>
+                <p>所有代名詞 =「所有格 + 名詞」。所有代名詞當主詞時，須以它所代替的名詞單、複數來決定動詞的單、複數。</p>
                 <table class="grammar-table" style="text-align: center;">
                     <tr>
-                        <td rowspan="2" style="border-right: 1px solid #e0e0e0; width:30%;">主詞 + would like</td>
-                        <td style="border-bottom: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;">to + 原形動詞.</td>
-                        <td rowspan="2" style="background-color: #e6f0ef;">想要...</td>
+                        <th>單/複數</th><th>主格</th><th>所有格</th><th>所有代名詞</th><th>所有代名詞的中譯</th>
                     </tr>
-                    <tr>
-                        <td style="border-right: 1px solid #e0e0e0;">名詞.</td>
-                    </tr>
+                    <tr><td rowspan="4">單數</td><td>I</td><td>my</td><td>mine</td><td>我的(東西)</td></tr>
+                    <tr><td>you</td><td>your</td><td>yours</td><td>你的(東西)</td></tr>
+                    <tr><td>she / he / it</td><td>her / his / its</td><td>hers / his / -- </td><td>她的 / 他的(東西)</td></tr>
+                    <tr><td>Alan</td><td>Alan's</td><td>Alan's</td><td>亞倫的(東西)</td></tr>
+                    <tr><td rowspan="3">複數</td><td>we</td><td>our</td><td>ours</td><td>我們的(東西)</td></tr>
+                    <tr><td>you</td><td>your</td><td>yours</td><td>你們的(東西)</td></tr>
+                    <tr><td>they</td><td>their</td><td>theirs</td><td>他們的(東西)</td></tr>
+                    <tr><td>其他</td><td>the Lins</td><td>the Lins'</td><td>the Lins'</td><td>林家的(東西)</td></tr>
                 </table>
                 <br>
                 <p><strong>例：</strong></p>
                 <ul>
-                    <li>(1) Lisa <strong>would like to try</strong> on this pink T-shirt. 麗莎想要試穿這件粉紅色的T恤。</li>
-                    <li>(2) <strong>Would</strong> you <strong>like to have</strong> a steak and the vegetable salad? 你想要吃牛排和蔬菜沙拉嗎？</li>
+                    <li>(1) This blue jacket is <strong>mine</strong>. = This is <strong>my blue jacket</strong>.<br>這件藍色夾克是我的。(mine = my blue jacket)</li>
+                    <li>(2) Your sneakers are new, but <strong>hers</strong> are old.<br>你的布鞋是新的，但是她的是舊的。(hers = her sneakers)</li>
                 </ul>
             </div>
 
             <div class="practice-container">
-                <h4>Practice D: 翻譯填充。</h4>
+                <h4>Practice C: 翻譯填充。</h4>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> 我們明天想到海邊去衝浪。<br>We ______________ ______________ ______________ surf at the beach tomorrow.</div>
+                    <div class="practice-question"><span class="q-badge">1</span> A: 哪一件毛衣是安琪的？ Which is ______________ sweater?<br>B: 她的是粉紅色那件。 ______________ ______________ the pink one.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">would / like / to</div>
+                    <div class="answer-text">Angel's / Hers / is</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> 你想要點什麼菜？<br>What ______________ you ______________ ______________ ______________ ?</div>
+                    <div class="practice-question"><span class="q-badge">2</span> 你的長褲比他的長嗎？<br>Are your pants longer than ______________ ?</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">would / like / to / order</div>
+                    <div class="answer-text">his</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> 米雪兒想要一杯水果茶。<br>Michelle ______________ ______________ a cup of fruit tea.</div>
+                    <div class="practice-question"><span class="q-badge">3</span> 阿福是我的好朋友。<br>A-fu is a good friend of ______________.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">would / like</div>
+                    <div class="answer-text">mine</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> 泰咪今天下午想跟我們一起去溜冰嗎？<br>______________ Tammy ______________ ______________ go roller-skating with us this afternoon?</div>
+                    <div class="practice-question"><span class="q-badge">4</span> 哈利的筆很貴，丹尼的也是。<br>Harry's pens are expensive, and ______________ ______________, too.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Would / like / to</div>
+                    <div class="answer-text">Denny's / are</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> 你想跟你的老師說什麼？<br>What ______________ you ______________ ______________ ______________ to your teacher?</div>
+                    <div class="practice-question"><span class="q-badge">5</span> 你父親是商人，里昂的父親也是。<br>Your father is a businessman, and Leon's ______________, too.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">would / like / to / say</div>
+                    <div class="answer-text">is</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> 誰睡覺前想要杯熱牛奶？<br>______________ would ______________ a cup of hot milk before going to bed?</div>
+                    <div class="practice-question"><span class="q-badge">6</span> 我們的汽車是美國車，他們的是德國車。<br>Our cars are from the States, and theirs ______________ from Germany.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Who / like</div>
+                    <div class="answer-text">are</div>
                 </div>
             </div>
         </div>
 
-        <div id="8-5" class="section">
-            <h1>8-5 would 與人稱代名詞的縮寫</h1>
+        <div id="9-4" class="section">
+            <h1>9-4 動詞 borrow 和 lend</h1>
 
             <div class="grammar-box">
                 <span class="grammar-tag">文法說明</span>
-                <table class="grammar-table">
-                    <tr>
-                        <td>I would = I'd</td>
-                        <td>she would = she'd</td>
-                        <td>he would = he'd</td>
-                        <td>it would = it'd</td>
-                    </tr>
-                    <tr>
-                        <td>you would = you'd</td>
-                        <td>we would = we'd</td>
-                        <td>they would = they'd</td>
-                        <td></td>
-                    </tr>
-                </table>
+                <p><strong>borrow</strong> 表達「借入」，過去式為 borrowed。<br><strong>lend</strong> 表示「借出」，過去式為 lent，兩者互為相反詞。</p>
+                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e0e0e0; margin-top:10px;">
+                    A (人) borrow + 物 + from + B.<br>
+                    = B lend + A (人的受詞) + 物.<br>
+                    = B lend + 物 + to + A (人的受詞)
+                </div>
                 <br>
                 <p><strong>例：</strong></p>
                 <ul>
-                    <li>(1) <strong>I'd like</strong> to go to the bank this morning. 我今天早上想要去銀行。</li>
-                    <li>(2) <strong>He'd like</strong> the spaghetti, some French fries, and the tomato soup. 他想要義大利麵、一些薯條和番茄湯。</li>
+                    <li>(1) Sue <strong>borrowed</strong> a beautiful doll <strong>from</strong> her sister. 蘇向她姊姊借了一個漂亮的洋娃娃。</li>
+                    <li>(2) I <strong>lent</strong> Charles my math notebook. = I <strong>lent</strong> my math notebook <strong>to</strong> Charles.<br>我借數學筆記簿給查爾斯。</li>
                 </ul>
             </div>
 
             <div class="practice-container">
-                <h4>Practice E: 請寫下列字詞的縮寫。</h4>
+                <h4>Practice D: 請寫出正確答案。</h4>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> we would = ______________</div>
+                    <div class="practice-question"><span class="q-badge">1</span> A: This comic book is very interesting. Can I ______________ it?<br>B: Sure. I'll lend it ______________ you next Monday.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">we'd</div>
+                    <div class="answer-text">borrow / to</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> she would = ______________</div>
+                    <div class="practice-question"><span class="q-badge">2</span> I needed to buy a dictionary yesterday, but I didn't have enough money, so I asked Jolin ______________ ______________ three hundred dollars ______________ me yesterday.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">she'd</div>
+                    <div class="answer-text">to / lend / to</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> I would = ______________</div>
+                    <div class="practice-question"><span class="q-badge">3</span> Did A-li ______________ a watch from Owen last night?<br>= Did Owen ______________ a watch ______________ A-li last night?<br>= Did Owen ______________ A-li a watch last night?</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">I'd</div>
+                    <div class="answer-text">borrow / lend / to / lend</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> they would = ______________</div>
+                    <div class="practice-question"><span class="q-badge">4</span> We can ______________ five books at a time ______________ our city library.<br>= Our city library can ______________ five books ______________ us at a time.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">they'd</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> you would = ______________</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">you'd</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> he would = ______________</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">he'd</div>
+                    <div class="answer-text">borrow / from / lend / to</div>
                 </div>
             </div>
         </div>
 
-        <div id="8-6" class="section">
-            <h1>8-6 different kinds of, prepare... for, be tired of</h1>
+        <div id="9-5" class="section">
+            <h1>9-5 such a / an...</h1>
 
             <div class="grammar-box">
                 <span class="grammar-tag">文法說明</span>
-                <table class="grammar-table">
+                <p>such a / an 表示「這麼...；如此...」。</p>
+                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #e0e0e0; margin-top:10px;">
+                    such a / an + 形容詞 + 名詞<br>
+                    = so + 形容詞 + a / an + 名詞
+                </div>
+                <br>
+                <p><strong>例：</strong></p>
+                <ul>
+                    <li>(1) I never saw <strong>such a big lake</strong> in Taiwan.<br>= I never saw <strong>so big a lake</strong> in Taiwan.<br>我在台灣從來沒看過這麼大的湖泊。</li>
+                    <li>(2) Riding <strong>such an old bike</strong> around the island will not be easy.<br>= Riding <strong>so old a bike</strong> around the island will not be easy.<br>騎這麼一輛舊單車環島將不是件容易的事。</li>
+                </ul>
+            </div>
+
+            <div class="practice-container">
+                <h4>Practice E: 請依提示造句。</h4>
+                <div class="practice-item" style="background:#f9f9f9; padding: 15px; border-radius: 8px;">
+                    <div class="practice-question">例：she / heard / such / wonderful music / for the first time.<br><span style="color:var(--primary-color);">She heard such wonderful music for the first time.</span></div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">1</span> Derek / never / grew / such / big apple / .</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">Derek never grew such a big apple.</div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">2</span> you / ever eat / such / delicious cake / ?</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">Did you ever eat such a delicious cake?</div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">3</span> I / taste / so / sweet ice cream / in the supermarket / this morning / .</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">I tasted so sweet ice cream in the supermarket this morning.</div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">4</span> we / have / so / strong / typhoon before / ?</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">Did we have so strong a typhoon before?</div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">5</span> Elisa / such / pretty / girl / .</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">Elisa is such a pretty girl.</div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-question"><span class="q-badge">6</span> Steve / so / good / soccer player / .</div>
+                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
+                    <div class="answer-text">Steve is so good a soccer player.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="9-6" class="section">
+            <h1>9-6 動詞 forget</h1>
+
+            <div class="grammar-box">
+                <span class="grammar-tag">文法說明</span>
+                <p>forget 表示「忘記」，過去式為 forgot。後加不定詞與動名詞時意思不同。</p>
+                <table class="grammar-table" style="text-align: center;">
                     <tr>
-                        <th style="width: 60%;">片語</th>
-                        <th>中譯</th>
+                        <td rowspan="2" style="border-right: 1px solid #e0e0e0;">主詞 + </td>
+                        <td rowspan="2" style="border-right: 1px solid #e0e0e0;">forget</td>
+                        <td style="border-bottom: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;">+ <strong>to + 原形動詞</strong> (不定詞片語) + 某事.</td>
+                        <td style="background-color: #e6f0ef;"><strong>忘記去做...</strong></td>
                     </tr>
                     <tr>
-                        <td>1. different kinds of + 可數或不可數名詞</td>
-                        <td>不同種類的...</td>
-                    </tr>
-                    <tr>
-                        <td>2. prepare + 物 + for + 人(受詞)</td>
-                        <td>為...準備...</td>
-                    </tr>
-                    <tr>
-                        <td>3. be tired of + 人 / 物 / V-ing</td>
-                        <td>對...感到厭倦 / 厭煩</td>
+                        <td style="border-right: 1px solid #e0e0e0;">+ <strong>動名詞</strong> + 某事.</td>
+                        <td style="background-color: #e8f4f8;"><strong>忘記做過...</strong></td>
                     </tr>
                 </table>
                 <br>
                 <p><strong>例：</strong></p>
                 <ul>
-                    <li>(1) Do you have <strong>different kinds of</strong> food each morning? 你每天早上都吃不同種類的食物嗎？</li>
-                    <li>(2) Alisa is <strong>preparing</strong> things <strong>for</strong> her dance class tomorrow morning. 雅莉莎正在為明天早上的舞蹈課準備東西。</li>
-                    <li>(3) We <strong>are tired of</strong> watching the same singing program on TV over and over. 我們厭煩於一而再的收看電視上同一個歌唱節目。</li>
+                    <li>(1) I forgot <strong>to buy</strong> an MRT ticket. 我忘了去買捷運票。</li>
+                    <li>(2) Jason forgot <strong>brushing</strong> his teeth, so he brushed them again.<br>Jason 忘記他刷過牙了，所以他又再刷了一遍。</li>
                 </ul>
             </div>
 
             <div class="practice-container">
                 <h4>Practice F: 翻譯填充。</h4>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> 比爾喜歡用不同種類的交通工具去高雄。<br>Bill likes to take ______________ ______________ of transportation to Kaohsiung.</div>
+                    <div class="practice-question"><span class="q-badge">1</span> 明天別忘了帶你自己的筷子。<br>______________ ______________ ______________ bring your own chopsticks tomorrow.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">different / kinds</div>
+                    <div class="answer-text">Don't / forget / to</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> 我厭倦於每天吃肉。<br>I ______________ ______________ ______________ ______________ meat every day.</div>
+                    <div class="practice-question"><span class="q-badge">2</span> 柯爾忘了一週前打過電話給他的老師。<br>Cole ______________ ______________ his teacher a week ago.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">am / tired / of / eating (或 having)</div>
+                    <div class="answer-text">forgot / calling</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> 明天早上你願意為我準備早餐嗎？<br>______________ you ______________ to ______________ breakfast ______________ ______________ tomorrow morning?</div>
+                    <div class="practice-question"><span class="q-badge">3</span> 糟了！我昨晚忘記要做回收了。<br>Oops! I ______________ ______________ recycle yesterday evening.</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Would / like / prepare / for / me</div>
+                    <div class="answer-text">forgot / to</div>
                 </div>
                 <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> 湯米喜歡品嚐不同種類的茶嗎？<br>Does Tommy like to try ______________ ______________ ______________ teas?</div>
+                    <div class="practice-question"><span class="q-badge">4</span> 查理昨天忘記將英文作業帶到學校嗎？<br>______________ Charlie ______________ ______________ bring his English homework to school yesterday?</div>
                     <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">different / kinds / of</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> 他們正在準備下週末去露營的東西。<br>They ______________ ______________ things ______________ ______________ next weekend.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">are / preparing / for / camping</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> 傑森厭倦於每天穿同一套制服去上班。<br>Jason ______________ ______________ ______________ ______________ the same uniform to work every day.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">is / tired / of / wearing</div>
-                </div>
-            </div>
-        </div>
-
-        <div id="8-7" class="section">
-            <h1>8-7 be good / bad at</h1>
-
-            <div class="grammar-box">
-                <span class="grammar-tag">文法說明</span>
-                <table class="grammar-table">
-                    <tr>
-                        <th style="width: 60%;">片語</th>
-                        <th>中譯</th>
-                    </tr>
-                    <tr>
-                        <td>1. be good at + 名詞 / 動名詞</td>
-                        <td>擅長於...</td>
-                    </tr>
-                    <tr>
-                        <td>2. be bad at + 名詞 / 動名詞</td>
-                        <td>在...不好</td>
-                    </tr>
-                </table>
-                <br>
-                <p><strong>例：</strong></p>
-                <ul>
-                    <li>(1) Kobe is <strong>good at</strong> playing basketball. 柯比很擅長打籃球。</li>
-                    <li>(2) Eric is <strong>bad at</strong> math. 艾瑞克的數學不好。</li>
-                </ul>
-            </div>
-
-            <div class="practice-container">
-                <h4>Practice G: 請填入適當字詞。</h4>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">1</span> Who ______________ good ______________ taking care of baby seahorses?</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">is / at</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">2</span> ______________ you bad ______________ French?</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">Are / at</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">3</span> Jacky ______________ always bad ______________ playing volleyball.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">is / at</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">4</span> I am ______________ ______________ science, so my science grades are not good.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">bad / at</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">5</span> My father is good at ______________ . He can make lots of delicious food.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">cooking</div>
-                </div>
-                <div class="practice-item">
-                    <div class="practice-question"><span class="q-badge">6</span> Masa's house is very beautiful because he is ______________ at decorating.</div>
-                    <button class="answer-btn" onclick="toggleAnswer(this)">顯示答案</button>
-                    <div class="answer-text">good</div>
+                    <div class="answer-text">Did / forget / to</div>
                 </div>
             </div>
         </div>
@@ -1228,81 +1069,74 @@
             <p>二、克漏字選擇：請閱讀下文，並選出最適合的答案。</p>
 
             <div class="cloze-article">
-                <p>Ming-hua: Do you have any plans &nbsp;&nbsp;_1_&nbsp;&nbsp; New Year's Eve this year?<br>
-                   A-liang: I'm &nbsp;&nbsp;_2_&nbsp;&nbsp; to the countdown party &nbsp;&nbsp;_3_&nbsp;&nbsp; Taipei City Hall Square with my friends. What about you?<br>
-                   Ming-hua: I &nbsp;&nbsp;_4_&nbsp;&nbsp; celebrate New Year's Eve in a pub with my American friends.<br>
-                   A-liang: My friends told me that a lot of famous singers will sing and bands will &nbsp;&nbsp;_5_&nbsp;&nbsp; at the countdown party.<br>
-                   Ming-hua: Really? &nbsp;&nbsp;_6_&nbsp;&nbsp; my favorite singer, A-mei, sing there?<br>
-                   A-liang: Yes! It will be great &nbsp;&nbsp;_7_&nbsp;&nbsp; her sing. Would you like &nbsp;&nbsp;_8_&nbsp;&nbsp; us? You can invite your American friends &nbsp;&nbsp;_9_&nbsp;&nbsp; the party, too.<br>
-                   Ming-hua: Well, I'll discuss it with my friends tomorrow morning.<br>
-                   A-liang: Wow! It would be great if we do the countdown together.<br>
-                   Ming-hua: How will you get there?<br>
-                   A-liang: We want to go there and &nbsp;&nbsp;_10_&nbsp;&nbsp; the MRT because it's so convenient.<br>
-                   Ming-hua: When and where will we meet?<br>
-                   A-liang: At five thirty, at the exit two of Taipei City Hall Station.<br>
-                   Ming-hua: OK. I'll call you tomorrow night. Bye!<br>
-                   A-liang: See you!</p>
+                <p><i>(Kevin and his younger brother, David, are cleaning their room on a Saturday afternoon.)</i><br>
+                   Kevin: Whose storybooks are these on the floor?<br>
+                   David: Aren't they &nbsp;&nbsp;_1_&nbsp;&nbsp;? Mine &nbsp;&nbsp;_2_&nbsp;&nbsp; on my desk.<br>
+                   Kevin: Let me see. That's true. I forgot &nbsp;&nbsp;_3_&nbsp;&nbsp; them on my desk when I finished &nbsp;&nbsp;_4_&nbsp;&nbsp; them.<br>
+                   David: So maybe you can &nbsp;&nbsp;_5_&nbsp;&nbsp; them to me.<br>
+                   Kevin: Sure. Here they are. Tomorrow is a holiday. I want to go to our city library to &nbsp;&nbsp;_6_&nbsp;&nbsp; some books about sea animals.<br>
+                   David: Can I go with you?<br>
+                   Kevin: Well, have you finished your homework?<br>
+                   David: Mmm... I still have some.<br>
+                   Kevin: Mom always tells us &nbsp;&nbsp;_7_&nbsp;&nbsp; our homework every day. Last night, I studied so hard, and it &nbsp;&nbsp;_8_&nbsp;&nbsp; me four hours to do my homework.<br>
+                   David: I finished my English and Chinese homework. But &nbsp;&nbsp;_9_&nbsp;&nbsp; not easy for me to do my math homework; I don't understand my math teacher.<br>
+                   Kevin: Why didn't you tell me earlier? I'm good at math. Give me your math book, and I'll try to help you.<br>
+                   David: Great! &nbsp;&nbsp;_10_&nbsp;&nbsp;.</p>
             </div>
             <div id="quiz-cloze" class="quiz-container"></div>
         </div>
 
-        
         <div id="exam" class="section">
-            <h1 style="display:block;">📝 Unit 8 綜合測驗（40題）</h1>
+            <h1 style="display:block;">📝 Unit 9 綜合測驗（40題）</h1>
             <p style="color:#7a8a93;margin-top:-10px;margin-bottom:24px;">共 40 題，滿分 100 分。建議先試著只看英文作答，卡住時再點「看中文提示」。全部作答後按下方按鈕，一次揭曉答案、解析與得分。</p>
             
+            <div class="progress-bar">
+                <div class="progress-head">
+                    <span>作答進度</span>
+                    <span class="count"><b id="ex-answered-count">0</b> / 40 題</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="ex-progress-fill"></div></div>
+            </div>
 
-    <div class="progress-bar">
-        <div class="progress-head">
-            <span>作答進度</span>
-            <span class="count"><b id="ex-answered-count">0</b> / 40 題</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" id="ex-progress-fill"></div></div>
-    </div>
+            <div class="result" id="ex-result">
+                <div class="result-ring" id="ex-result-ring">
+                    <div class="inner"><div class="score-big" id="ex-score-big">0<span>/100</span></div></div>
+                </div>
+                <div class="grade-msg" id="ex-grade-msg"></div>
+                <div class="sub-msg" id="ex-sub-msg"></div>
+                <div class="breakdown" id="ex-breakdown"></div>
+                <button class="retry-btn" onclick="resetQuiz()">重新作答</button>
+            </div>
 
-    <div class="result" id="ex-result">
-        <div class="result-ring" id="ex-result-ring">
-            <div class="inner"><div class="score-big" id="ex-score-big">0<span>/100</span></div></div>
-        </div>
-        <div class="grade-msg" id="ex-grade-msg"></div>
-        <div class="sub-msg" id="ex-sub-msg"></div>
-        <div class="breakdown" id="ex-breakdown"></div>
-        <button class="retry-btn" onclick="resetQuiz()">重新作答</button>
-    </div>
+            <div class="part-head">
+                <h2>第一部分 單題選擇</h2>
+                <div class="meta">Questions 1–30 · 每題 2 分 · 共 60 分</div>
+            </div>
+            <div id="ex-quiz-mc"></div>
 
-    <!-- PART 1: 單選 -->
-    <div class="part-head">
-        <h2>第一部分　單題選擇</h2>
-        <div class="meta">Questions 1–30 · 每題 2 分 · 共 60 分</div>
-    </div>
-    <div id="ex-quiz-mc"></div>
+            <div class="part-head">
+                <h2>第二部分 克漏字選擇</h2>
+                <div class="meta">Questions 31–35 · 每題 4 分 · 共 20 分 · 請直接在短文空格的下拉選單中選擇答案</div>
+            </div>
+            <div class="cloze-passage" id="ex-cloze-passage"></div>
+            <div id="ex-quiz-cloze"></div>
 
-    <!-- PART 2: 克漏字 -->
-    <div class="part-head">
-        <h2>第二部分　克漏字選擇</h2>
-        <div class="meta">Questions 31–35 · 每題 4 分 · 共 20 分 · 請直接在短文空格的下拉選單中選擇答案</div>
-    </div>
-    <div class="cloze-passage" id="ex-cloze-passage"></div>
-    <div id="ex-quiz-cloze"></div>
+            <div class="part-head">
+                <h2>第三部分 依提示作答</h2>
+                <div class="meta">Questions 36–40 · 每題 4 分 · 共 20 分 · 請於空格填入正確字詞</div>
+            </div>
+            <div id="ex-quiz-fill"></div>
 
-    <!-- PART 3: 依提示作答 -->
-    <div class="part-head">
-        <h2>第三部分　依提示作答</h2>
-        <div class="meta">Questions 36–40 · 每題 4 分 · 共 20 分 · 請於空格填入正確字詞</div>
-    </div>
-    <div id="ex-quiz-fill"></div>
+            <div class="action-zone">
+                <button class="submit-btn" id="ex-submit-btn" disabled onclick="gradeQuiz()">交卷看解析</button>
+                <div class="submit-hint" id="ex-submit-hint">還有 40 題未作答</div>
+            </div>
 
-    <div class="action-zone">
-        <button class="submit-btn" id="ex-submit-btn" disabled onclick="gradeQuiz()">交卷看解析</button>
-        <div class="submit-hint" id="ex-submit-hint">還有 40 題未作答</div>
-    </div>
-
-    <div class="foot">資料來源：國中英語文法通 3 (Unit 8) · 互動練習 · 滿分 100 分</div>
-
+            <div class="foot">資料來源：國中英語文法通 3 (Unit 9) · 互動練習 · 滿分 100 分</div>
         </div>
 
         <div class="source-note">
-            資料來源：國中英語文法通 3 (Unit 8)
+            資料來源：國中英語文法通 3 (Unit 9)
         </div>
 
     </main>
@@ -1315,12 +1149,10 @@
         const next = document.getElementById(id);
         if (!next) return;
 
-        // update nav highlight
         document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
         const activeLink = document.querySelector(`.nav-links a[onclick="showSection('${id}')"]`);
         if (activeLink) activeLink.classList.add('active');
 
-        // close mobile menu if open
         closeMenu();
 
         if (current === next) {
@@ -1330,7 +1162,6 @@
 
         const reveal = () => {
             next.classList.add('active');
-            // force reflow so transition fires from the hidden state
             void next.offsetWidth;
             next.classList.add('visible');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1371,49 +1202,44 @@
         }
     }
 
-    // ---- Quiz Data ----
+    // ---- Original Unit 9 Quiz Data (Basic/Adv/Cloze Reviews) ----
     const basicQuestions = [
-        { q: "Anna: Why is Gini crying? Sasa: Because she is afraid ________ strangers.", options: ["by", "of", "to", "at"], ans: 1 },
-        { q: "________ there going to be a magic show in the park this weekend?", options: ["Be", "Will", "Is", "Are"], ans: 2 },
-        { q: "Teddy: What else do you need? Bryn: ________ French fries and a coke.", options: ["I'd like", "I'd like to", "I wanted", "I needed"], ans: 0 },
-        { q: "Having a big dinner ________ a lot of money.", options: ["costs", "spends", "takes", "need"], ans: 0 },
-        { q: "Helen: Fred's English has become really good.<br>May: How? He was always afraid of ________ English.<br>Helen: He has a new girlfriend now. She is an American.", options: ["speak", "speaks", "spoke", "speaking"], ans: 3 },
-        { q: "Sam: Is your cousin good ________ math?<br>Adam: Yes. He always gets good grades ________ math tests.", options: ["at, at", "in, on", "at, in", "in, at"], ans: 2 },
-        { q: "________ movies with you is great.", options: ["Watch", "Watched", "Watching", "Watches"], ans: 2 },
-        { q: "How about ________ to my house next time? My mom's good at ________ hamburgers.", options: ["coming, making", "to come, to make", "comes, makes", "come, make"], ans: 0 },
-        { q: "Andy: Why are you hurrying?<br>Bob: ________ an important football game on TV in twenty minutes.", options: ["There is going to have", "There is going to be", "There will have", "There would have"], ans: 1 },
-        { q: "A: After running for an hour, I'm very thirsty.<br>B: ________ some cold lemon tea?", options: ["Would you like to", "Would you like having", "Would you make", "Would you like"], ans: 3 }
+        { q: "Their rooms are big, but ours ________ small.", options: ["is", "does", "are", "do"], ans: 2 },
+        { q: "Ted: My favorite sport is baseball. What's ________?<br>Lee: I like to go jogging in the early morning.", options: ["your", "yours", "you", "hers"], ans: 1 },
+        { q: "Grace: What do you usually do in your free time?<br>Lucy: Sometimes I ________ with my friends, and sometimes I stay at home and watch TV.", options: ["go shopping", "go to shop", "went shopping", "did shopping"], ans: 0 },
+        { q: "My new job will begin ________ October.", options: ["at", "on", "in", "for"], ans: 2 },
+        { q: "David Wang goes ________ every Saturday morning. He is very healthy.", options: ["to boat", "dreaming", "to run", "hiking"], ans: 3 },
+        { q: "Tim: It's raining now. I can't find my umbrella. Could you ________ me yours?<br>Lily: OK. You can ________ mine.", options: ["lend, borrow", "borrow, lend", "lent, borrowed", "lending, borrowing"], ans: 0 },
+        { q: "Marie always forgets ________ her homework to school. Her teacher, Miss Huang, is not very happy about that.", options: ["bringing", "to bring", "brought", "brings"], ans: 1 },
+        { q: "This is ________ beautiful a rose garden. I like it very much.", options: ["a such", "a so", "so", "such a"], ans: 2 },
+        { q: "Tim: Shirley, could you ________ me two dollars? I want to buy an MRT ticket, but I don't have enough money.<br>Shirley: Sorry, I'm running out of money, too. Try asking Henry to help you.", options: ["borrow", "lend", "borrowed", "lent"], ans: 1 }
     ];
 
     const advQuestions = [
-        { q: "Cliff: Mom, can we have noodles tonight?<br>Mom: Why? You usually like to eat steak.<br>Cliff: Sorry, Mom, but ________ eating the same food every night.", options: ["I'd like", "I prepare for", "I'm good at", "I'm tired of"], ans: 3 },
-        { q: "Henry: My parents are on vacation in Changhua now.<br>Victoria: Come to my house. My mom cooks ________ food for us every day!<br>Henry: Sounds great!", options: ["no", "many", "different kinds of", "all"], ans: 2 },
-        { q: "________ pictures of animals will be great fun.", options: ["Taking", "Took", "Takes", "Take"], ans: 0 },
-        { q: "Dad: John, you should go to bed. It's late.<br>John: I want to study math with Bill. He is ________ math.", options: ["poot at", "good at", "bad at", "well at"], ans: 1 },
-        { q: "A-hua: Where ________ you ________ celebrate the New Year?<br>A-li: Taipei City Hall Square.", options: ["would, like", "do, like", "are, going to", "do, want"], ans: 2 }
+        { q: "A: Oh, no. I didn't bring my science book.<br>B: That's all right. You can ________ Denny's. His science class is in the next hour.", options: ["ask", "buy", "lend", "borrow"], ans: 3 },
+        { q: "Bruce: I don't like this black jacket. Can I try the red one?<br>Osward: Of course. ________", options: ["You can buy it.", "Here you are.", "I'll lend it to you.", "Here are you."], ans: 1 },
+        { q: "Frank: Have you ever been to Taipei 101?<br>Linda: Yes. I went shopping there once. I never saw ________.", options: ["such an high building", "such a high building", "so a high building", "so high building"], ans: 1 }
     ];
 
-    const clozeQuestions = [
-        { q: "1.", options: ["at", "in", "for", "from"], ans: 2 },
-        { q: "2.", options: ["join", "going", "went", "leaving"], ans: 1 },
-        { q: "3.", options: ["in front of", "between", "next", "from"], ans: 0 },
-        { q: "4.", options: ["try", "am", "can", "will"], ans: 3 },
-        { q: "5.", options: ["see", "play", "send", "singing"], ans: 1 },
-        { q: "6.", options: ["Is", "Can", "Will", "Do"], ans: 2 },
-        { q: "7.", options: ["listen to", "listens to", "listened to", "to listen to"], ans: 3 },
-        { q: "8.", options: ["join", "to join", "joining", "joined"], ans: 1 },
-        { q: "9.", options: ["to", "at", "in", "on"], ans: 0 },
-        { q: "10.", options: ["by", "drive", "take", "walk"], ans: 2 }
+    const clozeQuestionsOld = [
+        { q: "1.", options: ["your", "yours", "you", "yourself"], ans: 1 },
+        { q: "2.", options: ["are", "is", "were", "was"], ans: 0 },
+        { q: "3.", options: ["put", "putting", "puts", "to put"], ans: 3 },
+        { q: "4.", options: ["read", "reading", "to read", "reads"], ans: 1 },
+        { q: "5.", options: ["lent", "borrowed", "borrow", "lend"], ans: 3 },
+        { q: "6.", options: ["lent", "lend", "borrow", "borrowed"], ans: 2 },
+        { q: "7.", options: ["finishing", "finish", "to finish", "finished"], ans: 2 },
+        { q: "8.", options: ["spend", "cost", "takes", "took"], ans: 3 },
+        { q: "9.", options: ["it is", "it will", "I am", "I can"], ans: 0 },
+        { q: "10.", options: ["Here are you", "Here you are", "Here is it", "Here they are"], ans: 1 }
     ];
 
-    // ---- Score tracking ----
-    const quizState = {}; // id -> { total, correct, answered:Set }
-
+    // ---- Original Review Score tracking ----
+    const quizState = {};
     function initScore(id, total) {
         quizState[id] = { total, correct: 0, answered: new Set() };
         document.getElementById(`${id}-total`).textContent = total;
     }
-
     function updateScore(id) {
         const s = quizState[id];
         const pct = s.total ? Math.round((s.answered.size / s.total) * 100) : 0;
@@ -1432,8 +1258,6 @@
             done.classList.add('show');
         }
     }
-
-    // ---- Render Quiz ----
     function renderQuiz(id, questions, startNumber) {
         const container = document.getElementById(id);
         if (!questions || questions.length === 0) return;
@@ -1452,11 +1276,9 @@
             </div>
         `).join('');
     }
-
-    // ---- Check Answer ----
     window.checkAnswer = function(id, qIdx, oIdx, correctIdx) {
         const s = quizState[id];
-        if (s && s.answered.has(qIdx)) return; // already answered
+        if (s && s.answered.has(qIdx)) return;
 
         const qEl = document.getElementById(`${id}-q${qIdx}`);
         const opts = qEl.querySelectorAll('.quiz-option');
@@ -1478,384 +1300,341 @@
             fb.innerHTML = `<span style="color:var(--error-color)">💪 加油！正確答案是 (${String.fromCharCode(65+correctIdx)})</span>`;
             if (navigator.vibrate) navigator.vibrate(60);
         }
-
-        if (s) {
-            s.answered.add(qIdx);
-            updateScore(id);
-        }
+        if (s) { s.answered.add(qIdx); updateScore(id); }
     }
 
-    // ---- Init ----
     window.onload = function() {
         renderQuiz('quiz-basic', basicQuestions, 1);
-        renderQuiz('quiz-adv', advQuestions, 11);
-        renderQuiz('quiz-cloze', clozeQuestions, 1);
+        renderQuiz('quiz-adv', advQuestions, 10);
+        renderQuiz('quiz-cloze', clozeQuestionsOld, 1);
     }
-
 
     /* =================== 綜合測驗（40題）logic (scoped) =================== */
     ;(function(){
 
-/* ============ PART 1: 單選 30 題 (每題 2 分) ============ */
-const mcQuestions = [
-    {skill:"8-1 存在句未來式", q:"________ there be a singing contest at school next Friday?", zh:"下週五學校將有歌唱比賽嗎？", options:["Is","Are","Will","Does"], ans:2,
-     exp:"存在句未來式疑問句用 <code>Will there be...?</code> 或 <code>Is there going to be...?</code>。空格後直接接 <code>there be</code>，故選 <code>Will</code>。"},
-    {skill:"8-1 存在句未來式", q:"There ________ going to be a big sale in the mall this weekend.", zh:"這個週末購物中心將有大特賣。", options:["will","is","are","be"], ans:1,
-     exp:"<code>there + is going to be</code> 表未來「將會有」。主詞視為單數，用 <code>is going to be</code>。"},
-    {skill:"8-1 存在句未來式", q:"Andy: Why are you so excited?<br>Bob: ________ a baseball game on TV tonight!", zh:"今晚電視上將有一場棒球賽！", options:["There will have","There is going to be","There going to be","There will be having"], ans:1,
-     exp:"存在句用 <code>be</code> 不用 <code>have</code>。正確為 <code>There is going to be</code>（= There will be）。"},
-    {skill:"8-1 存在句未來式", q:"If you keep being late, there ________ be no chance for you next time.", zh:"如果你一直遲到，下次將不會有機會給你。", options:["will","are","is going","does"], ans:0,
-     exp:"主要子句談未來用 <code>there will be</code>。<code>is going</code> 少了 to 不完整。"},
-    {skill:"8-2 來去動詞", q:"My grandparents ________ back to Tainan next week. (= will come back)", zh:"我的祖父母下週將回台南。", options:["come","are coming","came","come back"], ans:1,
-     exp:"來去動詞可用現在進行式表未來。<code>will come back</code> = <code>are coming back</code>。"},
-    {skill:"8-2 來去動詞", q:"When ________ you ________ Taipei? (用未來式改寫 \"When are you leaving Taipei?\")", zh:"你何時要離開台北？", options:["do, leave","will, leave","are, leaving","will, leaving"], ans:1,
-     exp:"進行式表未來 <code>are you leaving</code> 改未來式即 <code>will you leave</code>（will + 原形）。"},
-    {skill:"8-2 來去動詞", q:"The movie ________ in ten minutes, so let's hurry.", zh:"電影十分鐘後就要開始了，我們快點。", options:["starts to","is starting","started","was starting"], ans:1,
-     exp:"用現在進行式表即將發生的未來，<code>is starting</code> 最符語境。"},
-    {skill:"8-2 來去動詞", q:"Tom is going to Japan tomorrow. = Tom ________ to Japan tomorrow.", zh:"湯姆明天要去日本。", options:["will go","will goes","is go","goes"], ans:0,
-     exp:"<code>is going</code> 改未來式為 <code>will go</code>（will + 原形）。"},
-    {skill:"8-3 V-ing 受詞", q:"Lisa is afraid of ________ alone at night.", zh:"麗莎害怕晚上獨自一人。", options:["stay","stays","staying","to stay"], ans:2,
-     exp:"介系詞 <code>of</code> 後接動名詞 (V-ing) 當受詞，故選 <code>staying</code>。"},
-    {skill:"8-3 V-ing 受詞", q:"They are talking about ________ a trip to Kenting.", zh:"他們正在討論去墾丁旅行的事。", options:["take","took","taking","takes"], ans:2,
-     exp:"介系詞 <code>about</code> 後接動名詞。"},
-    {skill:"8-3 V-ing 受詞", q:"I'm tired of ________ the same song over and over.", zh:"我厭倦一再聽同一首歌。", options:["hear","hearing","to hear","heard"], ans:1,
-     exp:"<code>be tired of</code> 的 of 是介系詞，後接 V-ing。"},
-    {skill:"8-3 V-ing 受詞", q:"Thank you ________ me with my homework.", zh:"謝謝你幫我做作業。", options:["for help","for helping","to help","help"], ans:1,
-     exp:"<code>Thank you for + V-ing</code> 是固定用法。"},
-    {skill:"8-3 V-ing 受詞", q:"She is interested in ________ different kinds of tea.", zh:"她對品嚐各種茶很有興趣。", options:["try","trying","to try","tries"], ans:1,
-     exp:"<code>be interested in</code> 的 in 是介系詞，後接 V-ing。"},
-    {skill:"8-4 would like", q:"________ you like to have some coffee?", zh:"你想要喝點咖啡嗎？", options:["Do","Are","Would","Will"], ans:2,
-     exp:"would like 疑問句把 would 移到句首：<code>Would you like to...?</code>。"},
-    {skill:"8-4 would like", q:"Sophia ________ a glass of orange juice, please.", zh:"蘇菲亞想要一杯柳橙汁。", options:["would like","would likes","would like to","likes to"], ans:0,
-     exp:"would like 後接名詞時不用 to，且不隨人稱變化。"},
-    {skill:"8-4 would like", q:"What would you like ________ for your birthday?", zh:"你生日想要什麼？", options:["have","to have","having","has"], ans:1,
-     exp:"would like 後接動作用 <code>to + 原形動詞</code>。"},
-    {skill:"8-4 would like", q:"下列哪一句語氣最有禮貌？", zh:"（選出最有禮貌的說法）", options:["I want a hamburger.","Give me a hamburger.","I would like a hamburger.","Hamburger, now."], ans:2,
-     exp:"<code>would like</code> 比 want 更委婉有禮貌。"},
-    {skill:"8-5 would 縮寫", q:"\"He would like to go.\" 的縮寫是：", zh:"（he would 的縮寫）", options:["He's like to go","He'd like to go","Held like to go","He'll like to go"], ans:1,
-     exp:"<code>he would = he'd</code>。he's = he is/has，he'll = he will。"},
-    {skill:"8-5 would 縮寫", q:"________ like to join the book club. (我想加入讀書會)", zh:"我想加入讀書會。", options:["I'm","I'd","I'll","I've"], ans:1,
-     exp:"<code>I would = I'd</code>。"},
-    {skill:"8-5 would 縮寫", q:"下列縮寫何者正確？", zh:"（找出正確的 would 縮寫）", options:["they would = they're","we would = we'd","you would = you'll","she would = she's"], ans:1,
-     exp:"<code>we would = we'd</code> 正確，其餘皆為其他助動詞的縮寫。"},
-    {skill:"8-6 片語應用", q:"The store sells ________ candy from all over the world.", zh:"這家店賣來自世界各地不同種類的糖果。", options:["a kind of","different kind of","different kinds of","kind of different"], ans:2,
-     exp:"「不同種類的」用 <code>different kinds of</code>（kinds 複數）。"},
-    {skill:"8-6 片語應用", q:"Mom is preparing a big meal ________ the whole family.", zh:"媽媽正在為全家人準備一頓大餐。", options:["to","for","with","of"], ans:1,
-     exp:"<code>prepare + 物 + for + 人</code>。"},
-    {skill:"8-6 片語應用", q:"We are tired ________ doing the same exercises every day.", zh:"我們厭倦每天做同樣的練習。", options:["at","with","of","for"], ans:2,
-     exp:"<code>be tired of + V-ing</code>。"},
-    {skill:"8-6 片語應用", q:"There are ________ animals in the zoo, such as lions, pandas, and bears.", zh:"動物園裡有不同種類的動物。", options:["different kinds of","a different kind","different kind of","the kind of"], ans:0,
-     exp:"列舉多種，用複數 <code>different kinds of</code>。"},
-    {skill:"8-7 be good/bad at", q:"My brother is good ________ playing the guitar.", zh:"我哥哥擅長彈吉他。", options:["in","at","on","for"], ans:1,
-     exp:"<code>be good at + 名詞 / V-ing</code>。"},
-    {skill:"8-7 be good/bad at", q:"Eric is bad at ________, so his grades in it are low.", zh:"艾瑞克的數學不好。", options:["math","do math","to math","mathing"], ans:0,
-     exp:"<code>be bad at</code> 後接名詞或 V-ing，此處接名詞 math。"},
-    {skill:"8-7 be good/bad at", q:"________ your sister good at drawing?", zh:"你妹妹擅長畫畫嗎？", options:["Does","Is","Do","Are"], ans:1,
-     exp:"be good at 用 be 動詞，主詞為第三人稱單數，疑問句用 <code>Is</code>。"},
-    {skill:"8-7 be good/bad at", q:"Wendy is good at ________ cakes. Everyone loves them.", zh:"溫蒂擅長烤蛋糕。", options:["bake","bakes","baking","to bake"], ans:2,
-     exp:"be good at 後接 V-ing。"},
-    {skill:"綜合應用", q:"A: Would you like ________ to the countdown party with us?<br>B: Sure! That sounds fun.", zh:"你想跟我們一起去跨年派對嗎？", options:["go","to go","going","goes"], ans:1,
-     exp:"<code>would like to + 原形動詞</code>。"},
-    {skill:"綜合應用", q:"There ________ a typhoon tomorrow, so the activity ________ be canceled.", zh:"明天將有颱風，所以活動將被取消。", options:["will be / will","is / is","will have / is","are / will"], ans:0,
-     exp:"存在句未來式 <code>there will be</code>；後句也談未來用 <code>will be</code>。"}
-];
+    /* ============ PART 1: 單選 30 題 (每題 2 分) ============ */
+    const mcQuestions = [
+        {skill:"9-1 月份", q:"Mother's Day is usually ________ May.", zh:"母親節通常在五月。", options:["in","on","at","of"], ans:0, exp:"只有月份時，前面介系詞用 <code>in</code>。"},
+        {skill:"9-1 月份", q:"My birthday is ________ October 10th.", zh:"我的生日在十月十日。", options:["in","on","at","for"], ans:1, exp:"「月份 + 日期」表示特定日子，介系詞用 <code>on</code>。"},
+        {skill:"9-1 月份", q:"The weather is very cold here ________ January and February.", zh:"這裡一月和二月天氣很冷。", options:["at","on","in","from"], ans:2, exp:"指在某個月份中，介系詞用 <code>in</code>。"},
+        {skill:"9-1 月份", q:"The big party will be ________ Christmas Eve, December 24.", zh:"盛大的派對將在平安夜，十二月二十四日舉行。", options:["in","on","at","to"], ans:1, exp:"特定節日或有明確日期的日子，介系詞皆用 <code>on</code>。"},
+        {skill:"9-1 月份", q:"We don't go to school ________ July and August.", zh:"我們七八月不用上學。", options:["on","in","for","at"], ans:1, exp:"只有月份，用 <code>in</code>。"},
+        {skill:"9-2 go + V-ing", q:"It's sunny today. Let's ________ biking along the river.", zh:"今天天氣晴朗，我們沿著河邊去騎單車吧。", options:["go","to go","going","goes"], ans:0, exp:"Let's 後接原形動詞，<code>go biking</code> 表示去騎單車。"},
+        {skill:"9-2 go + V-ing", q:"My grandpa went ________ at the lake yesterday morning.", zh:"我爺爺昨天早上去湖邊釣魚了。", options:["fish","fished","fishing","to fish"], ans:2, exp:"<code>go + V-ing</code> 表從事戶外活動，過去式為 went + V-ing，釣魚是 <code>fishing</code>。"},
+        {skill:"9-2 go + V-ing", q:"Did you ________ shopping with your sister last night?", zh:"你昨晚和妹妹去逛街了嗎？", options:["went","going","to go","go"], ans:3, exp:"助動詞 Did 後接原形動詞 <code>go</code>。"},
+        {skill:"9-2 go + V-ing", q:"They usually go ________ in the mountains on weekends.", zh:"他們週末通常去山上健行。", options:["hike","hiked","hiking","to hike"], ans:2, exp:"去健行是 <code>go hiking</code>。"},
+        {skill:"9-2 go + V-ing", q:"My mom likes to ________ dancing in the park.", zh:"我媽媽喜歡去公園跳舞。", options:["goes","went","go","going"], ans:2, exp:"like to 後接原形動詞 <code>go</code>，去跳舞是 <code>go dancing</code>。"},
+        {skill:"9-3 所有代名詞", q:"This jacket is not mine. It is ________.", zh:"這件夾克不是我的。它是她的。", options:["her","hers","she","she's"], ans:1, exp:"這裡需要所有代名詞代替 her jacket，故選 <code>hers</code>。"},
+        {skill:"9-3 所有代名詞", q:"Are these shoes ________? They look new.", zh:"這些鞋子是你的嗎？它們看起來很新。", options:["your","yours","you","yourself"], ans:1, exp:"代替 your shoes，要用所有代名詞 <code>yours</code>。"},
+        {skill:"9-3 所有代名詞", q:"Our classroom is bigger than ________.", zh:"我們的教室比他們的大。", options:["their","them","they","theirs"], ans:3, exp:"代替 their classroom，要用所有代名詞 <code>theirs</code>。"},
+        {skill:"9-3 所有代名詞", q:"I can't find my pen. Can I borrow ________?", zh:"我找不到我的筆。我可以借你的嗎？", options:["your","yours","you","yours pen"], ans:1, exp:"用 <code>yours</code> 代替 your pen，注意所有代名詞後面不可再加名詞。"},
+        {skill:"9-3 所有代名詞", q:"Harry's bike is blue, and ________ is red.", zh:"哈利的腳踏車是藍色的，而我的是紅色的。", options:["my","me","mine","I"], ans:2, exp:"代替 my bike，要用所有代名詞 <code>mine</code>，放在句首當主詞。"},
+        {skill:"9-4 borrow/lend", q:"You can ________ books from the library.", zh:"你可以從圖書館借書。", options:["borrow","lend","borrowed","lent"], ans:0, exp:"「向...借入」用 <code>borrow ... from</code>，can 後接原形動詞。"},
+        {skill:"9-4 borrow/lend", q:"I don't have an eraser. Can you ________ me one?", zh:"我沒有橡皮擦。你能借我一個嗎？", options:["borrow","lend","lent","borrowed"], ans:1, exp:"「借出給...」用 <code>lend + 人 + 物</code>，can 後接原形動詞。"},
+        {skill:"9-4 borrow/lend", q:"She ________ a lot of money from her parents to buy a car.", zh:"她向父母借了一大筆錢買車。", options:["borrowed","lent","borrows","lends"], ans:0, exp:"「向...借入」且為過去發生，用 <code>borrowed ... from</code>。"},
+        {skill:"9-4 borrow/lend", q:"He ________ his car to his best friend yesterday.", zh:"他昨天把車借給他最好的朋友了。", options:["borrowed","lent","lend","borrow"], ans:1, exp:"「借出給...」且為過去式，用 <code>lent ... to</code>。"},
+        {skill:"9-4 borrow/lend", q:"Remember to return the book you ________ from me.", zh:"記得歸還你向我借的那本書。", options:["borrowed","lent","borrow","lend"], ans:0, exp:"你「向我借入」，用 <code>borrowed</code>。"},
+        {skill:"9-5 such a/an", q:"He is ________ tall boy that he can touch the ceiling easily.", zh:"他是個如此高的男孩，可以輕易摸到天花板。", options:["so a","such a","such","a such"], ans:1, exp:"<code>such a/an + 形容詞 + 單數名詞</code>。tall 的字首是子音，故用 such a。"},
+        {skill:"9-5 such a/an", q:"The test was ________ difficult that many students failed.", zh:"考試太難了，以至於很多學生不及格。", options:["such","such a","so","so a"], ans:2, exp:"後面只有形容詞 difficult 沒有名詞，必須用 <code>so + 形容詞</code>。"},
+        {skill:"9-5 such a/an", q:"I have never seen ________ beautiful flowers.", zh:"我從沒看過這麼漂亮的花。", options:["such","such a","so","so a"], ans:0, exp:"flowers 是複數名詞，不可加 a/an，直接用 <code>such + 形容詞 + 複數名詞</code>。"},
+        {skill:"9-5 such a/an", q:"It is ________ an interesting story! I want to read it again.", zh:"這真是個有趣的故事！", options:["so","such","a such","very"], ans:1, exp:"此處為 <code>such + an + 形容詞 + 名詞</code> 的結構。"},
+        {skill:"9-5 such a/an", q:"She sings ________ beautifully that everyone loves her.", zh:"她唱得如此優美，大家都喜歡她。", options:["such","such a","so","very"], ans:2, exp:"beautifully 是副詞，修飾動詞 sings。前面只能接 <code>so</code>。"},
+        {skill:"9-6 forget", q:"Don't forget ________ your homework tomorrow.", zh:"明天別忘了帶你的作業。", options:["bringing","to bring","bring","brought"], ans:1, exp:"表示「忘記要去做某事（尚未做）」，用 <code>forget to + 原形動詞</code>。"},
+        {skill:"9-6 forget", q:"I forgot ________ the door, so I had to go back and check.", zh:"我忘記我有沒有鎖門，所以我只好回去檢查。", options:["locking","to lock","locked","lock"], ans:0, exp:"其實已經鎖了但「忘記做過」，用 <code>forget + V-ing</code>。此處語境表示不確定做過沒，常配合 V-ing。"},
+        {skill:"9-6 forget", q:"Oops! I forgot ________ my teeth. I'll go brush them now.", zh:"糟了！我忘記刷牙了。我現在去刷。", options:["brushing","to brush","brush","brushed"], ans:1, exp:"尚未刷牙，忘記該做的事，用 <code>forgot to brush</code>。"},
+        {skill:"9-6 forget", q:"He forgot ________ the movie before, so he bought a ticket and watched it again.", zh:"他忘記以前看過這部電影，所以他又買票看了一次。", options:["to watch","watch","watching","watched"], ans:2, exp:"以前看過但忘記了（忘記做過的事），用 <code>forgot watching</code>。"},
+        {skill:"9-6 forget", q:"Please don't forget ________ off the lights when you leave.", zh:"離開時請別忘了關燈。", options:["turning","turn","turned","to turn"], ans:3, exp:"提醒即將要做的事（別忘記去關），用 <code>forget to turn</code>。"}
+    ];
 
-/* ============ PART 2: 克漏字 5 題 (每題 4 分) ============
-   passage 用 {31}~{35} 佔位，渲染時原位置換成下拉選單
-*/
-const clozePassage = `Helen: There {31} a school fair next Saturday. Would you like to come?
-A-mei: Sure! I'm {32} with my classmates. What can we do there?
-Helen: There will be different {33} of games and food. My mom is good {34} making cookies, so she is preparing some for the fair.
-A-mei: Sounds great! I'm really tired {35} staying home every weekend. See you on Saturday!`;
+    /* ============ PART 2: 克漏字 5 題 (每題 4 分) ============ */
+    const clozePassage = `John: Summer vacation is coming! School ends {31} June. Do you have any plans?
+Mary: My family will {32} camping in the mountains. We love the outdoors.
+John: That's {33} great plan! I want to read some books. By the way, can I {34} that comic book from you?
+Mary: Sure. It's actually my brother's, but he has read it. I'll lend it to you tomorrow. Please don't forget {35} it back next week.
+John: No problem!`;
 
-const clozeQuestions = [
-    {ref:31, options:["will have","is going to be","are going to be","will be having"], ans:1,
-     exp:"存在句未來式：<code>there is going to be</code>（= there will be）。注意不用 have。"},
-    {ref:32, options:["go","went","going","to go"], ans:2,
-     exp:"<code>I'm + V-ing</code> 來去動詞 go 用現在進行式表未來，故 <code>I'm going</code>。"},
-    {ref:33, options:["kind","kinds","kind of","a kind"], ans:1,
-     exp:"<code>different kinds of</code> 固定用複數 kinds。"},
-    {ref:34, options:["in","on","at","for"], ans:2,
-     exp:"<code>be good at + V-ing</code>，介系詞用 at。"},
-    {ref:35, options:["at","of","with","for"], ans:1,
-     exp:"<code>be tired of + V-ing</code>，介系詞用 of。"}
-];
+    const clozeQuestions = [
+        {ref:31, options:["in","on","at","of"], ans:0,
+         exp:"只有提及月份 (June) 時，前面介系詞用 <code>in</code>。"},
+        {ref:32, options:["go","to go","going","went"], ans:0,
+         exp:"will 後面接原形動詞，去露營是 <code>go camping</code>。"},
+        {ref:33, options:["so a","such a","a such","so"], ans:1,
+         exp:"<code>such a + 形容詞 + 單數名詞</code>。此處修飾單數名詞 plan。"},
+        {ref:34, options:["lend","borrow","lent","borrowed"], ans:1,
+         exp:"「向你借入」用 <code>borrow ... from</code>。can 後接原形動詞。"},
+        {ref:35, options:["to bring","bringing","bring","brought"], ans:0,
+         exp:"提醒不要忘記「將要做的事」（下週帶回來），用 <code>forget to bring</code>。"}
+    ];
 
-/* ============ PART 3: 依提示作答 5 題 (每題 4 分) ============
-   accept = 可接受答案陣列 (小寫比對，自動去頭尾空白)
-*/
-const fillQuestions = [
-    {skill:"8-1 存在句未來式",
-     before:"There ", after:" be a concert in the park this Sunday. (將會有，用 will)",
-     hintZh:"這個星期天公園將有一場演唱會。", hint:"will",
-     accept:["will"], display:"will",
-     exp:"存在句未來式 <code>there will be</code>，空格填 <code>will</code>。"},
-    {skill:"8-4 would like / 縮寫",
-     before:"", after:" like to have some hot tea before bed. (I would 的縮寫)",
-     hintZh:"睡前我想喝點熱茶。", hint:"I would 縮寫",
-     accept:["i'd","i' d","id"], display:"I'd",
-     exp:"<code>I would</code> 縮寫為 <code>I'd</code>，would like 表「想要」。"},
-    {skill:"8-3 V-ing 受詞",
-     before:"David is afraid of ", after:" to strangers. (talk)",
-     hintZh:"大衛害怕跟陌生人說話。", hint:"talk → ?",
-     accept:["talking"], display:"talking",
-     exp:"介系詞 of 後接動名詞，<code>talk → talking</code>。"},
-    {skill:"8-7 be good/bad at",
-     before:"My sister is very good ", after:" cooking Italian food. (介系詞)",
-     hintZh:"我姐姐很擅長煮義大利菜。", hint:"介系詞",
-     accept:["at"], display:"at",
-     exp:"<code>be good at + V-ing</code>，介系詞填 <code>at</code>。"},
-    {skill:"8-2 來去動詞",
-     before:"My cousin ", after:" back to Taiwan next month. (用現在進行式表未來：come)",
-     hintZh:"我表哥下個月將回台灣。", hint:"is + ?",
-     accept:["is coming","iscoming"], display:"is coming",
-     exp:"來去動詞 come 用現在進行式表未來：<code>is coming</code>。"}
-];
+    /* ============ PART 3: 依提示作答 5 題 (每題 4 分) ============ */
+    const fillQuestions = [
+        {skill:"9-1 月份",
+         before:"My birthday is ", after:" September 28. (在...月...日，填入介系詞)",
+         hintZh:"我的生日在九月二十八日。", hint:"o 開頭的介系詞",
+         accept:["on"], display:"on",
+         exp:"「月份 + 日期」表示特定的一天，介系詞必須用 <code>on</code>。"},
+        {skill:"9-2 go + V-ing",
+         before:"Let's ", after:" roller-skating this afternoon. (去溜直排輪，填入動詞)",
+         hintZh:"我們今天下午去溜直排輪吧。", hint:"原形動詞",
+         accept:["go"], display:"go",
+         exp:"去從事戶外活動用 go + V-ing，Let's 後接原形動詞 <code>go</code>。"},
+        {skill:"9-3 所有代名詞",
+         before:"This jacket is not my jacket. It's ", after:". (填入 she 的所有代名詞)",
+         hintZh:"這件夾克不是我的夾克。它是她的。", hint:"她的(東西)",
+         accept:["hers"], display:"hers",
+         exp:"代替 her jacket，必須使用所有代名詞 <code>hers</code>。"},
+        {skill:"9-4 borrow/lend",
+         before:"Can you ", after:" me ten dollars? I forgot my wallet. (借給，填入動詞)",
+         hintZh:"你能借我十塊錢嗎？我忘記帶錢包了。", hint:"借出給某人",
+         accept:["lend"], display:"lend",
+         exp:"「借給」某人某物用 <code>lend + 人 + 物</code>，can 後接原形。"},
+        {skill:"9-6 forget",
+         before:"Oops! I ", after:" to lock the door. I have to go back. (忘記，填入過去式動詞)",
+         hintZh:"糟了！我忘記鎖門了。我必須回去。", hint:"forget 的過去式",
+         accept:["forgot"], display:"forgot",
+         exp:"過去發生的事，forget 的過去式是不規則變化 <code>forgot</code>。"}
+    ];
 
-/* ---------- scoring config ---------- */
-const PTS_MC = 2, PTS_CLOZE = 4, PTS_FILL = 4;
-const TOTAL_Q = mcQuestions.length + clozeQuestions.length + fillQuestions.length; // 40
-const MAX_SCORE = mcQuestions.length*PTS_MC + clozeQuestions.length*PTS_CLOZE + fillQuestions.length*PTS_FILL; // 100
+    /* ---------- scoring config ---------- */
+    const PTS_MC = 2, PTS_CLOZE = 4, PTS_FILL = 4;
+    const TOTAL_Q = mcQuestions.length + clozeQuestions.length + fillQuestions.length; // 40
+    const MAX_SCORE = mcQuestions.length*PTS_MC + clozeQuestions.length*PTS_CLOZE + fillQuestions.length*PTS_FILL; // 100
 
-let graded = false;
-const mcSel = new Array(mcQuestions.length).fill(null);
-const clozeSel = new Array(clozeQuestions.length).fill(null);
-// fill answers read live from inputs
+    let graded = false;
+    const mcSel = new Array(mcQuestions.length).fill(null);
+    const clozeSel = new Array(clozeQuestions.length).fill(null);
 
-const submitBtn=document.getElementById('ex-submit-btn');
-const submitHint=document.getElementById('ex-submit-hint');
-const answeredCountEl=document.getElementById('ex-answered-count');
-const progressFill=document.getElementById('ex-progress-fill');
+    const submitBtn=document.getElementById('ex-submit-btn');
+    const submitHint=document.getElementById('ex-submit-hint');
+    const answeredCountEl=document.getElementById('ex-answered-count');
+    const progressFill=document.getElementById('ex-progress-fill');
 
-/* ---------- build ---------- */
-function optionCard(group,i,num,item){
-    return `
-    <div class="q-card" id="ex-${group}-card-${i}">
-        <div class="q-top">
-            <div class="q-num">${num}</div>
-            <div class="q-points">${group==='mc'?PTS_MC:PTS_CLOZE} 分</div>
-        </div>
-        ${item.q?`<div class="q-text">${item.q}</div>`:''}
-        ${item.zh?`<button type="button" class="zh-toggle" onclick="toggleZh('${group}',${i})" id="ex-${group}-zhbtn-${i}">看中文提示</button>
-        <div class="zh-hint" id="ex-${group}-zh-${i}">${item.zh}</div>`:''}
-        <div class="options" id="ex-${group}-opts-${i}">
-            ${item.options.map((opt,oi)=>`
-                <div class="option" onclick="selectOpt('${group}',${i},${oi})">
-                    (${String.fromCharCode(65+oi)}) ${opt}<span class="mark" id="ex-${group}-mark-${i}-${oi}"></span>
-                </div>`).join('')}
-        </div>
-        <div class="explain" id="ex-${group}-exp-${i}"></div>
-    </div>`;
-}
-
-document.getElementById('ex-quiz-mc').innerHTML =
-    mcQuestions.map((it,i)=>optionCard('mc',i,i+1,it)).join('');
-
-// ----- Cloze: inline dropdowns inside the passage -----
-function buildCloze(){
-    let passage = clozePassage;
-    clozeQuestions.forEach((item,i)=>{
-        const sel = `<select class="cloze-select" id="ex-cloze-sel-${i}" onchange="onCloze(${i})" aria-label="第 ${item.ref} 格">
-            <option value="" selected disabled>(${item.ref})</option>
-            ${item.options.map((opt,oi)=>`<option value="${oi}">${opt}</option>`).join('')}
-        </select>`;
-        passage = passage.replace('{'+item.ref+'}', sel);
-    });
-    // preserve line breaks
-    document.getElementById('ex-cloze-passage').innerHTML = passage.replace(/\n/g,'<br>');
-    // explanation cards (hidden until graded)
-    document.getElementById('ex-quiz-cloze').innerHTML =
-        clozeQuestions.map((item,i)=>`
-        <div class="q-card cloze-result" id="ex-cloze-card-${i}" style="display:none;">
+    /* ---------- build ---------- */
+    function optionCard(group,i,num,item){
+        return `
+        <div class="q-card" id="ex-${group}-card-${i}">
             <div class="q-top">
-                <div class="q-num">${item.ref}</div>
-                <div class="q-points">${PTS_CLOZE} 分</div>
+                <div class="q-num">${num}</div>
+                <div class="q-points">${group==='mc'?PTS_MC:PTS_CLOZE} 分</div>
             </div>
-            <div class="explain" id="ex-cloze-exp-${i}"></div>
-        </div>`).join('');
-}
-buildCloze();
-
-document.getElementById('ex-quiz-fill').innerHTML =
-    fillQuestions.map((it,i)=>`
-    <div class="q-card" id="ex-fill-card-${i}">
-        <div class="q-top">
-            <div class="q-num">${36+i}</div>
-            <div class="q-points">${PTS_FILL} 分</div>
-        </div>
-        <div class="fill-line">${it.before}<input type="text" class="fill-input" id="ex-fill-input-${i}"
-            autocomplete="off" placeholder="?" oninput="onFill(${i})">${it.after}
-            <span class="hint-chip">提示：${it.hint}</span>
-            <span class="zh" style="display:block;font-family:var(--font-zh);font-weight:500;color:#7a8a93;font-size:.95rem;margin-top:6px;">${it.hintZh}</span>
-        </div>
-        <div class="explain" id="ex-fill-exp-${i}"></div>
-    </div>`).join('');
-
-/* ---------- interaction ---------- */
-window.toggleZh=function(group,i){
-    const hint=document.getElementById(`ex-${group}-zh-${i}`);
-    const btn=document.getElementById(`ex-${group}-zhbtn-${i}`);
-    const open=hint.classList.toggle('show');
-    btn.textContent=open?'隱藏中文提示':'看中文提示';
-}
-
-window.selectOpt=function(group,i,oi){
-    if(graded) return;
-    mcSel[i]=oi;
-    const opts=document.querySelectorAll(`#ex-${group}-opts-${i} .option`);
-    opts.forEach(o=>o.classList.remove('selected'));
-    opts[oi].classList.add('selected');
-    document.getElementById(`ex-${group}-card-${i}`).classList.add('answered');
-    updateProgress();
-}
-
-window.onCloze=function(i){
-    if(graded) return;
-    const sel=document.getElementById(`ex-cloze-sel-${i}`);
-    clozeSel[i] = sel.value===''?null:parseInt(sel.value,10);
-    sel.classList.toggle('filled', sel.value!=='');
-    updateProgress();
-}
-
-window.onFill=function(i){
-    if(graded) return;
-    const inp=document.getElementById(`ex-fill-input-${i}`);
-    if(inp.value.trim()!=='') inp.classList.add('filled'); else inp.classList.remove('filled');
-    document.getElementById(`ex-fill-card-${i}`).classList.toggle('answered', inp.value.trim()!=='');
-    updateProgress();
-}
-
-function fillDone(){
-    let n=0;
-    fillQuestions.forEach((_,i)=>{
-        const v=document.getElementById(`ex-fill-input-${i}`);
-        if(v && v.value.trim()!=='') n++;
-    });
-    return n;
-}
-
-function updateProgress(){
-    const done = mcSel.filter(s=>s!==null).length
-               + clozeSel.filter(s=>s!==null).length
-               + fillDone();
-    answeredCountEl.textContent=done;
-    progressFill.style.width=(done/TOTAL_Q*100)+'%';
-    const remain=TOTAL_Q-done;
-    if(remain===0){
-        submitBtn.disabled=false;
-        submitHint.textContent='全部 40 題作答完成，可以交卷囉！';
-        submitHint.style.color='var(--success-color)';
-    }else{
-        submitBtn.disabled=true;
-        submitHint.textContent=`還有 ${remain} 題未作答`;
-        submitHint.style.color='#8a979e';
+            ${item.q?`<div class="q-text">${item.q}</div>`:''}
+            ${item.zh?`<button type="button" class="zh-toggle" onclick="toggleZh('${group}',${i})" id="ex-${group}-zhbtn-${i}">看中文提示</button>
+            <div class="zh-hint" id="ex-${group}-zh-${i}">${item.zh}</div>`:''}
+            <div class="options" id="ex-${group}-opts-${i}">
+                ${item.options.map((opt,oi)=>`
+                    <div class="option" onclick="selectOpt('${group}',${i},${oi})">
+                        (${String.fromCharCode(65+oi)}) ${opt}<span class="mark" id="ex-${group}-mark-${i}-${oi}"></span>
+                    </div>`).join('')}
+            </div>
+            <div class="explain" id="ex-${group}-exp-${i}"></div>
+        </div>`;
     }
-}
 
-function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+    document.getElementById('ex-quiz-mc').innerHTML =
+        mcQuestions.map((it,i)=>optionCard('mc',i,i+1,it)).join('');
 
-window.gradeQuiz=function(){
-    if(TOTAL_Q-(mcSel.filter(s=>s!==null).length+clozeSel.filter(s=>s!==null).length+fillDone())!==0) return;
-    graded=true;
-    let scoreMC=0,scoreCloze=0,scoreFill=0,correctCount=0;
-
-    // MC
-    mcQuestions.forEach((item,i)=>{
-        const card=document.getElementById(`ex-mc-card-${i}`); card.classList.add('graded');
-        const opts=document.querySelectorAll(`#ex-mc-opts-${i} .option`);
-        const chosen=mcSel[i]; const right=chosen===item.ans;
-        if(right){scoreMC+=PTS_MC;correctCount++;}
-        opts.forEach((o,oi)=>{
-            o.classList.remove('selected');
-            const mk=document.getElementById(`ex-mc-mark-${i}-${oi}`);
-            if(oi===item.ans){o.classList.add('correct');mk.textContent='✓';}
-            if(oi===chosen&&!right){o.classList.add('wrong');mk.textContent='✗';}
+    function buildCloze(){
+        let passage = clozePassage;
+        clozeQuestions.forEach((item,i)=>{
+            const sel = `<select class="cloze-select" id="ex-cloze-sel-${i}" onchange="onCloze(${i})" aria-label="第 ${item.ref} 格">
+                <option value="" selected disabled>(${item.ref})</option>
+                ${item.options.map((opt,oi)=>`<option value="${oi}">${opt}</option>`).join('')}
+            </select>`;
+            passage = passage.replace('{'+item.ref+'}', sel);
         });
-        document.getElementById(`ex-mc-exp-${i}`).innerHTML=expHTML(right,item.options[item.ans],String.fromCharCode(65+item.ans),item.exp);
-    });
-
-    // Cloze (inline dropdowns)
-    clozeQuestions.forEach((item,i)=>{
-        const sel=document.getElementById(`ex-cloze-sel-${i}`);
-        const chosen=clozeSel[i]; const right=chosen===item.ans;
-        if(right){scoreCloze+=PTS_CLOZE;correctCount++;}
-        sel.classList.add(right?'ok':'bad');
-        sel.disabled=true;
-        const card=document.getElementById(`ex-cloze-card-${i}`);
-        card.style.display=''; card.classList.add('graded');
-        document.getElementById(`ex-cloze-exp-${i}`).innerHTML=
-            expHTML(right,item.options[item.ans],String.fromCharCode(65+item.ans),item.exp);
-    });
-
-    // Fill
-    fillQuestions.forEach((item,i)=>{
-        const card=document.getElementById(`ex-fill-card-${i}`); card.classList.add('graded');
-        const inp=document.getElementById(`ex-fill-input-${i}`);
-        const val=norm(inp.value);
-        const right=item.accept.map(norm).includes(val);
-        if(right){scoreFill+=PTS_FILL;correctCount++;inp.classList.add('ok');}
-        else inp.classList.add('bad');
-        const verdict=right?'<div class="verdict ok">✓ 答對了</div>':'<div class="verdict no">✗ 答錯了</div>';
-        document.getElementById(`ex-fill-exp-${i}`).innerHTML=
-            `${verdict}<div class="ans-line">正確答案：<b>${item.display}</b>${item.accept.length>1?`　(也接受：${item.accept.filter(a=>norm(a)!==norm(item.display)).join(', ')})`:''}</div><div>${item.exp}</div>`;
-    });
-
-    const total=scoreMC+scoreCloze+scoreFill;
-    showResult(total,correctCount,scoreMC,scoreCloze,scoreFill);
-    submitBtn.style.display='none';
-    submitHint.style.display='none';
-}
-
-function expHTML(right,ansText,ansLetter,exp){
-    const verdict=right?'<div class="verdict ok">✓ 答對了</div>':'<div class="verdict no">✗ 答錯了</div>';
-    return `${verdict}<div class="ans-line">正確答案：<b>(${ansLetter}) ${ansText}</b></div><div>${exp}</div>`;
-}
-
-function showResult(total,correctCount,sMC,sCloze,sFill){
-    const result=document.getElementById('ex-result');
-    const pct=Math.round(total/MAX_SCORE*100);
-    document.getElementById('ex-score-big').innerHTML=`${total}<span>/${MAX_SCORE}</span>`;
-    document.getElementById('ex-result-ring').style.setProperty('--pct',pct+'%');
-
-    let grade,sub;
-    if(pct===100){grade='🏆 滿分！無懈可擊';sub='本單元文法你已經完全掌握，太厲害了！';}
-    else if(pct>=90){grade='🌟 表現優異';sub='幾乎全對，繼續保持！';}
-    else if(pct>=80){grade='🎉 表現很好';sub='大部分都掌握了，看看錯題解析就更穩了。';}
-    else if(pct>=60){grade='👍 及格通過';sub='基礎不錯，建議重點複習答錯的文法點。';}
-    else{grade='💪 再接再厲';sub='跟著下方解析一題一題弄懂，下次一定進步。';}
-
-    document.getElementById('ex-grade-msg').textContent=grade;
-    document.getElementById('ex-sub-msg').textContent=`${sub}（共答對 ${correctCount} / ${TOTAL_Q} 題）`;
-    document.getElementById('ex-breakdown').innerHTML=`
-        <div class="b-item"><b>${sMC} / 60</b><span class="bl">單題選擇</span></div>
-        <div class="b-item"><b>${sCloze} / 20</b><span class="bl">克漏字</span></div>
-        <div class="b-item"><b>${sFill} / 20</b><span class="bl">依提示作答</span></div>`;
-    result.classList.add('show');
-    result.scrollIntoView({behavior:'smooth',block:'center'});
-    if(pct<100&&navigator.vibrate)navigator.vibrate(50);
-}
-
-window.resetQuiz=function(){
-    graded=false;
-    mcSel.fill(null); clozeSel.fill(null);
-    document.getElementById('ex-result').classList.remove('show');
-    submitBtn.style.display=''; submitHint.style.display='';
-    // rebuild
-    document.getElementById('ex-quiz-mc').innerHTML=mcQuestions.map((it,i)=>optionCard('mc',i,i+1,it)).join('');
+        document.getElementById('ex-cloze-passage').innerHTML = passage.replace(/\n/g,'<br>');
+        document.getElementById('ex-quiz-cloze').innerHTML =
+            clozeQuestions.map((item,i)=>`
+            <div class="q-card cloze-result" id="ex-cloze-card-${i}" style="display:none;">
+                <div class="q-top">
+                    <div class="q-num">${item.ref}</div>
+                    <div class="q-points">${PTS_CLOZE} 分</div>
+                </div>
+                <div class="explain" id="ex-cloze-exp-${i}"></div>
+            </div>`).join('');
+    }
     buildCloze();
-    document.getElementById('ex-quiz-fill').innerHTML=fillQuestions.map((it,i)=>`
+
+    document.getElementById('ex-quiz-fill').innerHTML =
+        fillQuestions.map((it,i)=>`
         <div class="q-card" id="ex-fill-card-${i}">
-            <div class="q-top"><div class="q-num">${36+i}</div><div class="q-points">${PTS_FILL} 分</div></div>
-            <div class="fill-line">${it.before}<input type="text" class="fill-input" id="ex-fill-input-${i}" autocomplete="off" placeholder="?" oninput="onFill(${i})">${it.after}
+            <div class="q-top">
+                <div class="q-num">${36+i}</div>
+                <div class="q-points">${PTS_FILL} 分</div>
+            </div>
+            <div class="fill-line">${it.before}<input type="text" class="fill-input" id="ex-fill-input-${i}"
+                autocomplete="off" placeholder="?" oninput="onFill(${i})">${it.after}
                 <span class="hint-chip">提示：${it.hint}</span>
-                <span class="zh" style="display:block;font-family:var(--font-zh);font-weight:500;color:#7a8a93;font-size:.95rem;margin-top:6px;">${it.hintZh}</span></div>
+                <span class="zh" style="display:block;font-family:var(--font-zh);font-weight:500;color:#7a8a93;font-size:.95rem;margin-top:6px;">${it.hintZh}</span>
+            </div>
             <div class="explain" id="ex-fill-exp-${i}"></div>
         </div>`).join('');
-    updateProgress();
-    window.scrollTo({top:0,behavior:'smooth'});
-}
 
-updateProgress();
+    /* ---------- interaction ---------- */
+    window.toggleZh=function(group,i){
+        const hint=document.getElementById(`ex-${group}-zh-${i}`);
+        const btn=document.getElementById(`ex-${group}-zhbtn-${i}`);
+        const open=hint.classList.toggle('show');
+        btn.textContent=open?'隱藏中文提示':'看中文提示';
+    }
+
+    window.selectOpt=function(group,i,oi){
+        if(graded) return;
+        mcSel[i]=oi;
+        const opts=document.querySelectorAll(`#ex-${group}-opts-${i} .option`);
+        opts.forEach(o=>o.classList.remove('selected'));
+        opts[oi].classList.add('selected');
+        document.getElementById(`ex-${group}-card-${i}`).classList.add('answered');
+        updateProgress();
+    }
+
+    window.onCloze=function(i){
+        if(graded) return;
+        const sel=document.getElementById(`ex-cloze-sel-${i}`);
+        clozeSel[i] = sel.value===''?null:parseInt(sel.value,10);
+        sel.classList.toggle('filled', sel.value!=='');
+        updateProgress();
+    }
+
+    window.onFill=function(i){
+        if(graded) return;
+        const inp=document.getElementById(`ex-fill-input-${i}`);
+        if(inp.value.trim()!=='') inp.classList.add('filled'); else inp.classList.remove('filled');
+        document.getElementById(`ex-fill-card-${i}`).classList.toggle('answered', inp.value.trim()!=='');
+        updateProgress();
+    }
+
+    function fillDone(){
+        let n=0;
+        fillQuestions.forEach((_,i)=>{
+            const v=document.getElementById(`ex-fill-input-${i}`);
+            if(v && v.value.trim()!=='') n++;
+        });
+        return n;
+    }
+
+    function updateProgress(){
+        const done = mcSel.filter(s=>s!==null).length
+                   + clozeSel.filter(s=>s!==null).length
+                   + fillDone();
+        answeredCountEl.textContent=done;
+        progressFill.style.width=(done/TOTAL_Q*100)+'%';
+        const remain=TOTAL_Q-done;
+        if(remain===0){
+            submitBtn.disabled=false;
+            submitHint.textContent='全部 40 題作答完成，可以交卷囉！';
+            submitHint.style.color='var(--success-color)';
+        }else{
+            submitBtn.disabled=true;
+            submitHint.textContent=`還有 ${remain} 題未作答`;
+            submitHint.style.color='#8a979e';
+        }
+    }
+
+    function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+
+    window.gradeQuiz=function(){
+        if(TOTAL_Q-(mcSel.filter(s=>s!==null).length+clozeSel.filter(s=>s!==null).length+fillDone())!==0) return;
+        graded=true;
+        let scoreMC=0,scoreCloze=0,scoreFill=0,correctCount=0;
+
+        // MC
+        mcQuestions.forEach((item,i)=>{
+            const card=document.getElementById(`ex-mc-card-${i}`); card.classList.add('graded');
+            const opts=document.querySelectorAll(`#ex-mc-opts-${i} .option`);
+            const chosen=mcSel[i]; const right=chosen===item.ans;
+            if(right){scoreMC+=PTS_MC;correctCount++;}
+            opts.forEach((o,oi)=>{
+                o.classList.remove('selected');
+                const mk=document.getElementById(`ex-mc-mark-${i}-${oi}`);
+                if(oi===item.ans){o.classList.add('correct');mk.textContent='✓';}
+                if(oi===chosen&&!right){o.classList.add('wrong');mk.textContent='✗';}
+            });
+            document.getElementById(`ex-mc-exp-${i}`).innerHTML=expHTML(right,item.options[item.ans],String.fromCharCode(65+item.ans),item.exp);
+        });
+
+        // Cloze (inline dropdowns)
+        clozeQuestions.forEach((item,i)=>{
+            const sel=document.getElementById(`ex-cloze-sel-${i}`);
+            const chosen=clozeSel[i]; const right=chosen===item.ans;
+            if(right){scoreCloze+=PTS_CLOZE;correctCount++;}
+            sel.classList.add(right?'ok':'bad');
+            sel.disabled=true;
+            const card=document.getElementById(`ex-cloze-card-${i}`);
+            card.style.display=''; card.classList.add('graded');
+            document.getElementById(`ex-cloze-exp-${i}`).innerHTML=
+                expHTML(right,item.options[item.ans],String.fromCharCode(65+item.ans),item.exp);
+        });
+
+        // Fill
+        fillQuestions.forEach((item,i)=>{
+            const card=document.getElementById(`ex-fill-card-${i}`); card.classList.add('graded');
+            const inp=document.getElementById(`ex-fill-input-${i}`);
+            const val=norm(inp.value);
+            const right=item.accept.map(norm).includes(val);
+            if(right){scoreFill+=PTS_FILL;correctCount++;inp.classList.add('ok');}
+            else inp.classList.add('bad');
+            const verdict=right?'<div class="verdict ok">✓ 答對了</div>':'<div class="verdict no">✗ 答錯了</div>';
+            document.getElementById(`ex-fill-exp-${i}`).innerHTML=
+                `${verdict}<div class="ans-line">正確答案：<b>${item.display}</b>${item.accept.length>1?` (也接受：${item.accept.filter(a=>norm(a)!==norm(item.display)).join(', ')})`:''}</div><div>${item.exp}</div>`;
+        });
+
+        const total=scoreMC+scoreCloze+scoreFill;
+        showResult(total,correctCount,scoreMC,scoreCloze,scoreFill);
+        submitBtn.style.display='none';
+        submitHint.style.display='none';
+    }
+
+    function expHTML(right,ansText,ansLetter,exp){
+        const verdict=right?'<div class="verdict ok">✓ 答對了</div>':'<div class="verdict no">✗ 答錯了</div>';
+        return `${verdict}<div class="ans-line">正確答案：<b>(${ansLetter}) ${ansText}</b></div><div>${exp}</div>`;
+    }
+
+    function showResult(total,correctCount,sMC,sCloze,sFill){
+        const result=document.getElementById('ex-result');
+        const pct=Math.round(total/MAX_SCORE*100);
+        document.getElementById('ex-score-big').innerHTML=`${total}<span>/${MAX_SCORE}</span>`;
+        document.getElementById('ex-result-ring').style.setProperty('--pct',pct+'%');
+
+        let grade,sub;
+        if(pct===100){grade='🏆 滿分！無懈可擊';sub='本單元文法你已經完全掌握，太厲害了！';}
+        else if(pct>=90){grade='🌟 表現優異';sub='幾乎全對，繼續保持！';}
+        else if(pct>=80){grade='🎉 表現很好';sub='大部分都掌握了，看看錯題解析就更穩了。';}
+        else if(pct>=60){grade='👍 及格通過';sub='基礎不錯，建議重點複習答錯的文法點。';}
+        else{grade='💪 再接再厲';sub='跟著下方解析一題一題弄懂，下次一定進步。';}
+
+        document.getElementById('ex-grade-msg').textContent=grade;
+        document.getElementById('ex-sub-msg').textContent=`${sub}（共答對 ${correctCount} / ${TOTAL_Q} 題）`;
+        document.getElementById('ex-breakdown').innerHTML=`
+            <div class="b-item"><b>${sMC} / 60</b><span class="bl">單題選擇</span></div>
+            <div class="b-item"><b>${sCloze} / 20</b><span class="bl">克漏字</span></div>
+            <div class="b-item"><b>${sFill} / 20</b><span class="bl">依提示作答</span></div>`;
+        result.classList.add('show');
+        result.scrollIntoView({behavior:'smooth',block:'center'});
+        if(pct<100&&navigator.vibrate)navigator.vibrate(50);
+    }
+
+    window.resetQuiz=function(){
+        graded=false;
+        mcSel.fill(null); clozeSel.fill(null);
+        document.getElementById('ex-result').classList.remove('show');
+        submitBtn.style.display=''; submitHint.style.display='';
+        // rebuild
+        document.getElementById('ex-quiz-mc').innerHTML=mcQuestions.map((it,i)=>optionCard('mc',i,i+1,it)).join('');
+        buildCloze();
+        document.getElementById('ex-quiz-fill').innerHTML=fillQuestions.map((it,i)=>`
+            <div class="q-card" id="ex-fill-card-${i}">
+                <div class="q-top"><div class="q-num">${36+i}</div><div class="q-points">${PTS_FILL} 分</div></div>
+                <div class="fill-line">${it.before}<input type="text" class="fill-input" id="ex-fill-input-${i}" autocomplete="off" placeholder="?" oninput="onFill(${i})">${it.after}
+                    <span class="hint-chip">提示：${it.hint}</span>
+                    <span class="zh" style="display:block;font-family:var(--font-zh);font-weight:500;color:#7a8a93;font-size:.95rem;margin-top:6px;">${it.hintZh}</span></div>
+                <div class="explain" id="ex-fill-exp-${i}"></div>
+            </div>`).join('');
+        updateProgress();
+        window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    updateProgress();
 
     })();
 </script>
